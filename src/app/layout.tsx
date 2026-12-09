@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import { Albert_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/data/brand";
 import { SiteProvider } from "@/components/SiteContext";
@@ -9,7 +10,23 @@ import {
   BackToTop,
   GlobalMotionEngine,
   ScrollProgressBar,
+  SmoothScrollEngine,
 } from "@/components/MotionPrimitives";
+
+const albertSans = Albert_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-albert-sans",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://seraia-hotel.vercel.app"),
@@ -48,9 +65,14 @@ const themeInitScript = `
   try {
     var saved = localStorage.getItem('seraia-theme');
     var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    if (dark) { document.documentElement.classList.add('dark'); }
-    else { document.documentElement.classList.remove('dark'); }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (dark) { root.classList.add('dark'); }
+    else { root.classList.remove('dark'); }
+    var isHome = window.location.pathname === '/';
+    var y = window.scrollY || 0;
+    root.setAttribute('data-nav', y <= 8 ? (isHome ? 'hero' : 'top') : 'solid');
+    root.setAttribute('data-nav-hidden', 'false');
   } catch (e) {}
 })();
 `;
@@ -61,17 +83,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${albertSans.variable} ${cormorantGaramond.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500,501&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -81,6 +101,7 @@ export default function RootLayout({
           <a href="#main-content" className="skip-link">
             Skip to content
           </a>
+          <SmoothScrollEngine />
           <GlobalMotionEngine />
           <ScrollProgressBar />
           <Navbar />

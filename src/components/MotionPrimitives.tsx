@@ -3,7 +3,176 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
-/** Global fine-pointer magnetic subtle pull on every .btn-editorial */
+declare global {
+  interface Window {
+    __seraiaScroll?: {
+      stop: () => void;
+      scrollTo: (y: number, immediate?: boolean) => void;
+    };
+  }
+}
+
+function hasScrollableParent(target: EventTarget | null): boolean {
+  let el = target instanceof HTMLElement ? target : null;
+  while (el && el !== document.body && el !== document.documentElement) {
+    const style = getComputedStyle(el);
+    if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+      return true;
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
+
+/**
+ * Verbatim Calma Smooth Scroll engine (Dn: lerp 0.07, wheelMultiplier 0.8)
+ * Physically couples mouse wheel deceleration with the 550ms navbar glide & scroll-scrubbed sections.
+ */
+export function SmoothScrollEngine() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const LERP = 0.07;
+    const WHEEL_MULTIPLIER = 0.8;
+
+    let target = window.scrollY;
+    let current = window.scrollY;
+    let rafId = 0;
+    let animating = false;
+    let lastTime = 0;
+    let lastSet = -1;
+    let path = window.location.pathname;
+
+    const maxScroll = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const stop = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      animating = false;
+      lastSet = -1;
+      path = window.location.pathname;
+      target = current = window.scrollY;
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min(64, Math.max(0, now - lastTime));
+      lastTime = now;
+
+      if (
+        window.location.pathname !== path ||
+        (lastSet >= 0 && Math.abs(window.scrollY - lastSet) > 2)
+      ) {
+        stop();
+        return;
+      }
+
+      const factor = 1 - Math.pow(1 - LERP, dt / 16.67);
+      const diff = target - current;
+      animating = true;
+
+      if (Math.abs(diff) < 0.4) {
+        current = target;
+        window.scrollTo(0, current);
+        lastSet = -1;
+        rafId = 0;
+        requestAnimationFrame(() => {
+          animating = false;
+        });
+        return;
+      }
+
+      current += diff * factor;
+      window.scrollTo(0, current);
+      lastSet = window.scrollY;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const scrollTo = (y: number, immediate = false) => {
+      const clamped = Math.min(maxScroll(), Math.max(0, y));
+      if (immediate) {
+        stop();
+        window.scrollTo(0, clamped);
+        target = current = window.scrollY;
+        return;
+      }
+      if (!animating) current = window.scrollY;
+      path = window.location.pathname;
+      target = clamped;
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || hasScrollableParent(e.target)) return;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 100 / 3;
+      else if (e.deltaMode === 2) dy *= window.innerHeight;
+
+      e.preventDefault();
+      if (window.location.pathname !== path) stop();
+      if (!animating) current = target = window.scrollY;
+      target = Math.min(maxScroll(), Math.max(0, target + dy * WHEEL_MULTIPLIER));
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href]");
+      if (!anchor || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      let url: URL;
+      try {
+        url = new URL(anchor.getAttribute("href") || "", window.location.href);
+      } catch {
+        return;
+      }
+      if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
+        stop();
+        return;
+      }
+      if (!url.hash || url.pathname !== window.location.pathname || url.origin !== window.location.origin) {
+        return;
+      }
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (el) {
+        e.preventDefault();
+        e.stopPropagation();
+        scrollTo(el.getBoundingClientRect().top + window.scrollY);
+        try {
+          window.history.pushState(null, "", url.hash);
+        } catch {}
+      }
+    };
+
+    const onScroll = () => {
+      if (!animating) {
+        target = current = window.scrollY;
+      }
+    };
+
+    window.__seraiaScroll = { stop, scrollTo };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onClick, true);
+
+    return () => {
+      stop();
+      delete window.__seraiaScroll;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
+
+  return null;
+}
+
+/** Global fine-pointer magnetic subtle pull on content .btn-editorial (excludes anchored header CTA) */
 export function GlobalMotionEngine() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -20,7 +189,7 @@ export function GlobalMotionEngine() {
 
     const onPointerMove = (e: PointerEvent) => {
       const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(".btn-editorial");
-      if (!target) {
+      if (!target || target.closest("header")) {
         reset();
         return;
       }
@@ -993,7 +1162,13 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {
+        if (window.__seraiaScroll) {
+          window.__seraiaScroll.scrollTo(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }}
       aria-label="Back to top"
       className={`hidden md:inline-flex fixed right-4 bottom-4 z-30 h-10 w-10 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--nav-glass)] text-[var(--ink)] backdrop-blur-md shadow-sm transition-all duration-300 hover:border-[var(--ink)] hover:-translate-y-0.5 cursor-pointer ${
         visible

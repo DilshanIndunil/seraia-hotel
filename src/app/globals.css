@@ -36,8 +36,8 @@
   --panel-scrim-mid: rgba(250, 248, 244, 0.68);
   --panel-scrim-edge: rgba(250, 248, 244, 0.52);
 
-  --font-serif: "Sentient", "Sentient Variable", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Sentient", "Sentient Variable", var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-albert-sans), "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --container-max: 1300px;
   /* Verbatim Calma dual easing curves */
@@ -97,7 +97,7 @@ html.dark,
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     text-rendering: optimizeLegibility;
   }
 
@@ -437,7 +437,8 @@ html.dark,
   }
 
   /* ==========================================================================
-     VERBATIM CALMA 4-STATE NAVBAR & MORPHING GLASS CAPSULE (kdx-navreveal)
+     VERBATIM CALMA 4-STATE NAVBAR & MORPHING GLASS CAPSULE (Zero Double-Cascade)
+     Driven purely by html[data-nav="hero|top|solid"] & html[data-nav-hidden]
      ========================================================================== */
   .nav-wrap {
     position: fixed;
@@ -463,22 +464,20 @@ html.dark,
     }
   }
 
-  .nav-wrap[data-nav="hidden"] {
+  html[data-nav-hidden="true"] .nav-wrap {
     transform: translateY(-130%);
   }
 
-  /* Constant geometry desktop capsule — ZERO padding/width/height jitter! */
+  /* Constant geometry desktop capsule — NO parent color transition (prevents Blink cascade lag) */
   .nav-bar {
     padding: 0 8px 0 16px;
     background-color: var(--nav-glass);
     backdrop-filter: blur(20px);
     box-shadow: 0px 14px 40px -18px rgba(18, 19, 19, 0.22);
-    color: var(--ink);
     transition:
       background-color 0.4s ease,
-      border-color 0.4s ease,
-      box-shadow 0.4s ease,
-      color 0.4s ease;
+      backdrop-filter 0.4s ease,
+      box-shadow 0.4s ease;
   }
 
   @media (min-width: 1440px) {
@@ -487,29 +486,71 @@ html.dark,
     }
   }
 
-  .nav-wrap[data-nav="hero"] .nav-bar,
-  .nav-wrap[data-nav="top"] .nav-bar {
+  /* Use blur(0px) instead of none so blur(20px) <-> blur(0px) interpolates smoothly over 0.4s */
+  html[data-nav="hero"] .nav-bar,
+  html[data-nav="top"] .nav-bar {
     background-color: transparent;
     box-shadow: none;
-    backdrop-filter: none;
+    backdrop-filter: blur(0px);
   }
 
-  .nav-wrap[data-nav="hero"] .nav-bar {
+  /* Leaf text / links / buttons: single-pass 0.4s color lockstep (zero double-transition lag!) */
+  .nav-bar .nav-ink,
+  .nav-phone-card .nav-ink {
+    color: var(--ink);
+    transition:
+      color 0.4s ease,
+      border-color 0.4s ease,
+      opacity 0.5s var(--ease-editorial);
+  }
+
+  html[data-nav="hero"] .nav-bar .nav-ink,
+  html[data-nav="hero"] .nav-phone-card[data-open="false"] .nav-ink {
     color: var(--foam);
   }
 
-  .nav-bar a:not(.btn-editorial),
-  .nav-bar button:not(.btn-editorial),
-  .nav-bar svg,
-  .nav-phone-card a:not(.btn-editorial),
-  .nav-phone-card button:not(.btn-editorial),
-  .nav-phone-card svg {
-    transition:
-      color 0.4s ease,
-      background-color 0.4s ease,
-      border-color 0.4s ease,
-      stroke 0.4s ease,
-      opacity 0.5s var(--ease-editorial);
+  .nav-theme-btn {
+    border-color: var(--line);
+  }
+
+  html[data-nav="hero"] .nav-bar .nav-theme-btn,
+  html[data-nav="hero"] .nav-phone-card[data-open="false"] .nav-theme-btn {
+    border-color: rgba(243, 240, 234, 0.45);
+  }
+
+  /* Navbar CTA driven purely via html[data-nav] — zero React class swap, 100% frame lockstep */
+  .nav-bar .nav-cta {
+    background-color: var(--ink);
+    color: var(--inverse);
+    border: 1px solid transparent;
+    border-radius: 16px;
+  }
+
+  .nav-bar .nav-cta:hover {
+    box-shadow: 0 0 0 3px var(--primary-halo);
+  }
+
+  .nav-bar .nav-cta:hover::before {
+    opacity: 1;
+  }
+
+  html[data-nav="top"] .nav-bar .nav-cta {
+    border-radius: 2px;
+  }
+
+  html[data-nav="hero"] .nav-bar .nav-cta {
+    background-color: var(--foam);
+    color: #1e1b18;
+    border-radius: 2px;
+  }
+
+  html[data-nav="hero"] .nav-bar .nav-cta:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.24);
+  }
+
+  html[data-nav="hero"] .nav-bar .nav-cta:hover::before {
+    opacity: 0.7;
   }
 
   /* Single morphing mobile floating glass card (64px closed <-> smooth unfolding drawer) */
@@ -518,20 +559,23 @@ html.dark,
     overflow: hidden;
     background-color: var(--nav-glass);
     backdrop-filter: blur(20px);
-    color: var(--ink);
     transition:
       background-color 0.4s ease,
-      color 0.4s ease;
+      backdrop-filter 0.4s ease;
   }
 
-  .nav-wrap[data-nav="hero"] .nav-phone-card:not([data-open="true"]),
-  .nav-wrap[data-nav="top"] .nav-phone-card:not([data-open="true"]) {
+  html[data-nav="hero"] .nav-phone-card[data-open="false"],
+  html[data-nav="top"] .nav-phone-card[data-open="false"] {
     background-color: transparent;
-    backdrop-filter: none;
+    backdrop-filter: blur(0px);
   }
 
-  .nav-wrap[data-nav="hero"] .nav-phone-card:not([data-open="true"]) {
-    color: var(--foam);
+  .nav-drawer-link {
+    transition: opacity 0.5s var(--ease-editorial);
+  }
+
+  .nav-drawer-link:hover {
+    opacity: 0.6;
   }
 
   .nav-phone-drawer {
@@ -1103,7 +1147,10 @@ html.dark,
   .btn-roll-track,
   .nav-wrap,
   .nav-bar,
+  .nav-bar .nav-ink,
+  .nav-bar .nav-cta,
   .nav-phone-card,
+  .nav-phone-card .nav-ink,
   .nav-phone-drawer {
     transition: none !important;
   }
