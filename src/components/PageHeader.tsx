@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { SplitHeading } from "./MotionPrimitives";
+import { CharReveal, SplitHeading } from "./MotionPrimitives";
 
 interface PageHeaderProps {
   title: string;
@@ -26,16 +26,35 @@ export function PageHeader({
           {backHref && backLabel && (
             <Link
               href={backHref}
-              className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors mb-5"
+              className="group inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors mb-5"
             >
-              <span aria-hidden="true">←</span>
+              <span
+                className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1"
+                aria-hidden="true"
+              >
+                ←
+              </span>
               <span>{backLabel}</span>
             </Link>
           )}
-          {eyebrow && <p className="type-eyebrow mb-3">{eyebrow}</p>}
-          <SplitHeading text={title} as="h1" className="type-h1" immediate />
+          {eyebrow && (
+            <CharReveal
+              text={eyebrow}
+              immediate
+              baseDelay={40}
+              charStepMs={12}
+              className="type-eyebrow mb-3"
+            />
+          )}
+          <SplitHeading text={title} as="h1" className="type-h1" immediate wordStepMs={65} />
           {lead && (
-            <p className="type-lead mt-5 max-w-[660px] text-[var(--body)]">{lead}</p>
+            <CharReveal
+              text={lead}
+              immediate
+              baseDelay={180}
+              charStepMs={6}
+              className="type-lead mt-5 max-w-[660px] text-[var(--body)]"
+            />
           )}
           {meta && <p className="type-caption mt-4">{meta}</p>}
         </div>

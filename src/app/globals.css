@@ -29,7 +29,7 @@
   --nav-glass: rgba(250, 248, 244, 0.88);
   --nav-glass-border: rgba(30, 27, 24, 0.08);
   --subtle-tint: rgba(30, 27, 24, 0.045);
-  --primary-halo: rgba(128, 120, 110, 0.24);
+  --primary-halo: rgba(128, 120, 110, 0.28);
 
   /* Editorial Panel Scrim (High-Contrast Milky Paper Wash in Light Mode) */
   --panel-scrim-center: rgba(250, 248, 244, 0.86);
@@ -66,7 +66,7 @@ html.dark,
   --nav-glass: rgba(19, 17, 16, 0.88);
   --nav-glass-border: rgba(243, 240, 234, 0.1);
   --subtle-tint: rgba(243, 240, 234, 0.06);
-  --primary-halo: rgba(243, 240, 234, 0.22);
+  --primary-halo: rgba(243, 240, 234, 0.24);
 
   /* Editorial Panel Scrim (Deep Obsidian Velvet Veil in Dark Mode) */
   --panel-scrim-center: rgba(16, 15, 13, 0.82);
@@ -172,7 +172,7 @@ html.dark,
 
 /* ==========================================================================
    COMPONENTS LAYER — Wrapped in @layer components so Tailwind v4 @layer utilities
-   (text-[var(--foam)]/92, px-3, text-[14px], etc.) ALWAYS win cleanly!
+   ALWAYS win cleanly!
    ========================================================================== */
 @layer components {
   .skip-link {
@@ -340,7 +340,7 @@ html.dark,
     color: var(--foam);
   }
 
-  /* BUTTONS — Exact 4 Variants + Slot-Machine Roll-Up + Sheen + Magnetic Pull */
+  /* BUTTONS — Exact Reference 0.45s Slot-Machine Roll-Up + Luminance Veil + 3px Halo + Sheen */
   .btn-editorial {
     position: relative;
     display: inline-flex;
@@ -358,11 +358,11 @@ html.dark,
     cursor: pointer;
     user-select: none;
     transition:
-      background-color 0.32s var(--ease-editorial),
-      border-color 0.32s var(--ease-editorial),
-      color 0.32s var(--ease-editorial),
-      box-shadow 0.32s var(--ease-editorial),
-      transform 0.32s var(--ease-editorial),
+      background-color 0.35s var(--ease-editorial),
+      border-color 0.35s var(--ease-editorial),
+      color 0.35s var(--ease-editorial),
+      box-shadow 0.38s var(--ease-editorial),
+      transform 0.35s var(--ease-editorial),
       translate 0.25s var(--ease-editorial);
   }
 
@@ -376,6 +376,18 @@ html.dark,
     border-radius: 8px;
   }
 
+  /* Soft luminance wash overlay on hover (Primary & Light) */
+  .btn-editorial::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.11);
+    opacity: 0;
+    transition: opacity 0.38s var(--ease-editorial);
+    pointer-events: none;
+  }
+
+  /* Diagonal architectural glass sheen sweep on hover */
   .btn-editorial::after {
     content: "";
     position: absolute;
@@ -383,11 +395,11 @@ html.dark,
     background: linear-gradient(
       115deg,
       transparent 20%,
-      rgba(255, 255, 255, 0.14) 50%,
+      rgba(255, 255, 255, 0.16) 50%,
       transparent 80%
     );
     transform: translateX(-140%) skewX(-20deg);
-    transition: transform 0.65s var(--ease-editorial);
+    transition: transform 0.68s var(--ease-editorial);
     pointer-events: none;
   }
 
@@ -402,9 +414,13 @@ html.dark,
   }
   .btn-editorial--primary:hover {
     box-shadow: 0 0 0 3px var(--primary-halo);
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
+  }
+  .btn-editorial--primary:hover::before {
+    opacity: 1;
   }
 
+  /* Ghost omits outer halo — shifts border cleanly to Ink + subtle surface fill */
   .btn-editorial--ghost {
     background-color: transparent;
     color: var(--ink);
@@ -423,21 +439,26 @@ html.dark,
   }
   .btn-editorial--light:hover {
     background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.22);
-    transform: translateY(-1px);
+    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.28);
+    transform: translateY(-1.5px);
+  }
+  .btn-editorial--light:hover::before {
+    opacity: 1;
   }
 
   .btn-editorial--glass {
-    background-color: rgba(243, 240, 234, 0.04);
+    background-color: rgba(243, 240, 234, 0.05);
     color: var(--foam);
     border: 1px solid rgba(243, 240, 234, 0.88);
+    backdrop-filter: blur(4px);
   }
   .btn-editorial--glass:hover {
-    background-color: rgba(243, 240, 234, 0.14);
+    background-color: rgba(243, 240, 234, 0.16);
     border-color: #ffffff;
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
   }
 
+  /* Verbatim Calma 0.45s cubic-bezier(0.22,1,0.36,1) -18px slot-machine roll-up */
   .btn-roll-viewport {
     position: relative;
     display: inline-flex;
@@ -450,13 +471,14 @@ html.dark,
   .btn-roll-track {
     display: flex;
     flex-direction: column;
-    transform: translateY(0%);
-    transition: transform 0.36s var(--ease-editorial);
+    transform: translateY(0px);
+    transition: transform 0.45s var(--ease-editorial);
+    will-change: transform;
   }
 
   .btn-editorial:hover .btn-roll-track,
   .btn-editorial:focus-visible .btn-roll-track {
-    transform: translateY(-50%);
+    transform: translateY(-18px);
   }
 
   .btn-roll-label {
@@ -468,7 +490,7 @@ html.dark,
     line-height: 18px;
   }
 
-  /* Editorial Underlined Arrow Text Link */
+  /* Editorial Underlined Arrow Text Link (Animated Ink Sweep + Opacity + Arrow Glide) */
   .link-editorial {
     position: relative;
     display: inline-flex;
@@ -478,51 +500,116 @@ html.dark,
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
-    padding-bottom: 3px;
+    padding-bottom: 4px;
     border-bottom: 1px solid var(--line-strong);
-    transition: border-color 0.28s ease, color 0.28s ease;
+    transition: opacity 0.32s var(--ease-editorial), border-color 0.32s ease;
+  }
+
+  .link-editorial::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.42s var(--ease-editorial);
   }
 
   .link-editorial:hover {
-    border-color: var(--ink);
+    opacity: 0.78;
+  }
+
+  .link-editorial:hover::after {
+    transform: scaleX(1);
   }
 
   .link-editorial .link-arrow {
     display: inline-block;
-    transition: transform 0.32s var(--ease-editorial);
+    transition: transform 0.38s var(--ease-editorial);
   }
 
   .link-editorial:hover .link-arrow {
-    transform: translateX(5px);
+    transform: translateX(6px);
   }
 
-  /* Safeguard #3: Zero Serif Descender Clipping */
+  /* ==========================================================================
+     SIGNATURE TEXT ANIMATIONS (Blur-to-Sharp Words, Character Ripple, Footer Letters)
+     ========================================================================== */
   .split-mask {
     display: inline-block;
-    overflow: hidden;
-    padding-bottom: 0.22em;
-    margin-bottom: -0.22em;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
     vertical-align: bottom;
   }
 
   .split-word {
     display: inline-block;
-    transform: translateY(108%);
     opacity: 0;
-    transition: transform 0.72s var(--ease-editorial), opacity 0.6s ease;
-    will-change: transform, opacity;
+    filter: blur(9px);
+    transform: translate3d(0, 20px, 0);
+    transition:
+      transform 0.85s var(--ease-editorial),
+      opacity 0.72s ease,
+      filter 0.85s var(--ease-editorial);
+    will-change: transform, opacity, filter;
   }
 
   .split-ready .split-word {
-    transform: translateY(0);
     opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
   }
 
-  /* Stagger Reveal */
+  /* Character-by-Character Waterfall Reveal (Lead copy, Hero metadata, Eyebrows) */
+  .char-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .char-span {
+    display: inline-block;
+    opacity: 0.001;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      transform 0.56s var(--ease-editorial),
+      opacity 0.46s ease;
+    will-change: transform, opacity;
+  }
+
+  .char-ready .char-span {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Giant Footer Wordmark Letter-by-Letter Blur-to-Sharp Entrance (Calma Step 89) */
+  .footer-letter {
+    display: inline-block;
+    opacity: 0.001;
+    filter: blur(8px);
+    transform: translate3d(0, 40px, 0);
+    transition:
+      transform 0.95s var(--ease-editorial),
+      opacity 0.85s ease,
+      filter 0.95s var(--ease-editorial);
+    will-change: transform, opacity, filter;
+  }
+
+  .footer-wordmark-ready .footer-letter {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Staggered Block Reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(24px) scale(0.99);
-    transition: opacity 0.72s var(--ease-editorial), transform 0.72s var(--ease-editorial);
+    transform: translate3d(0, 26px, 0) scale(0.99);
+    transition:
+      opacity 0.76s var(--ease-editorial),
+      transform 0.76s var(--ease-editorial);
   }
 
   .reveal.is-visible {
@@ -536,11 +623,60 @@ html.dark,
     transition-delay: 0s !important;
   }
 
-  /* Dual-Image Hover Crossfade */
+  /* Direct Benefits Hairline Sweep on Hover */
+  .benefit-cell {
+    position: relative;
+    border-top: 1px solid color-mix(in srgb, var(--line-strong) 65%, transparent);
+    padding-top: 1.75rem;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+
+  .benefit-cell::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.55s var(--ease-editorial);
+  }
+
+  .benefit-cell:hover::before {
+    transform: scaleX(1);
+  }
+
+  .benefit-cell-icon {
+    transition: transform 0.4s var(--ease-editorial), color 0.3s ease;
+  }
+
+  .benefit-cell:hover .benefit-cell-icon {
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+
+  /* Dual-Image Hover Crossfade + Subtle Luminance Veil for Room & Experience Cards */
   .dual-photo {
     position: relative;
     overflow: hidden;
     background-color: var(--stone);
+  }
+
+  .dual-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 18, 16, 0) 55%, rgba(20, 18, 16, 0.16) 100%);
+    opacity: 0;
+    transition: opacity 0.48s var(--ease-editorial);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .dual-photo-card:hover .dual-photo::after {
+    opacity: 1;
   }
 
   .dual-photo-primary,
@@ -550,16 +686,16 @@ html.dark,
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.58s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    transition: opacity 0.58s var(--ease-editorial), transform 0.85s var(--ease-editorial);
   }
 
   .dual-photo-secondary {
     opacity: 0;
-    transform: scale(1.03);
+    transform: scale(1.05);
   }
 
   .dual-photo-card:hover .dual-photo-primary {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .dual-photo-card:hover .dual-photo-secondary {
@@ -567,7 +703,87 @@ html.dark,
     transform: scale(1);
   }
 
-  /* Responsive Single-Download Hero Picture (P2-7 + Safeguard #4 + #9) */
+  /* Synchronized Scale + Subtle Editorial Overlay on Offer, Journal & Instagram Photos */
+  .card-photo-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--stone);
+  }
+
+  .card-photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 18, 16, 0.12);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-editorial);
+    pointer-events: none;
+  }
+
+  .group:hover .card-photo-frame::after {
+    opacity: 1;
+  }
+
+  .card-photo-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-editorial);
+  }
+
+  .group:hover .card-photo-media {
+    transform: scale(1.05);
+  }
+
+  /* Experiences List — Verbatim Calma Sibling Dimming (0.38) + Staggered Entrance */
+  .exp-row {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.55s var(--ease-editorial),
+      transform 0.65s var(--ease-editorial),
+      background-color 0.32s ease;
+  }
+
+  .exp-list-ready .exp-row {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .exp-list-ready.exp-list-hovering .exp-row {
+    transition-delay: 0s !important;
+    transition:
+      opacity 0.4s var(--ease-editorial),
+      transform 0.4s var(--ease-editorial),
+      background-color 0.32s ease;
+  }
+
+  .exp-list-ready.exp-list-hovering .exp-row:not(.exp-row-active) {
+    opacity: 0.38;
+  }
+
+  /* Floating Preview Photo Transition (Verbatim Calma Step 120 / 259) */
+  .exp-float-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 0.45s var(--ease-editorial),
+      transform 0.7s var(--ease-editorial);
+    pointer-events: none;
+  }
+
+  .exp-float-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Responsive Single-Download Hero Picture with Scroll Parallax */
   .hero-picture-shell {
     position: absolute;
     inset: 0;
@@ -578,10 +794,12 @@ html.dark,
 
   @media (min-width: 768px) {
     .hero-picture-shell {
-      inset: -4%;
-      width: 108%;
-      height: 108%;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
       max-width: none !important;
+      transform: translate3d(0, calc(var(--hp, 0) * 64px), 0);
+      will-change: transform;
     }
   }
 
@@ -602,12 +820,12 @@ html.dark,
   }
 
   .hero-scroll-copy {
-    opacity: calc(1 - var(--hp, 0) * 0.9);
-    transform: translate3d(0, calc(var(--hp, 0) * -44px), 0);
+    opacity: calc(1 - var(--hp, 0) * 0.92);
+    transform: translate3d(0, calc(var(--hp, 0) * -46px), 0);
     will-change: transform, opacity;
   }
 
-  /* High-Contrast Theme-Aware Radial Wash for Section 5 Sticky Panels (P0-2) */
+  /* High-Contrast Theme-Aware Radial Wash for Section 5 Sticky Panels */
   .panel-editorial-scrim {
     background: radial-gradient(
       ellipse 78% 68% at 50% 50%,
@@ -615,6 +833,17 @@ html.dark,
       var(--panel-scrim-mid) 56%,
       var(--panel-scrim-edge) 100%
     );
+  }
+
+  /* Sticky Panel Vertical Hairline Grow */
+  .panel-hairline {
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.85s var(--ease-editorial) 0.18s;
+  }
+
+  .panel-in-view .panel-hairline {
+    transform: scaleY(1);
   }
 
   .scroll-progress-bar {
@@ -728,8 +957,13 @@ html.dark,
     animation: none !important;
   }
   .reveal,
-  .split-word {
+  .split-word,
+  .char-span,
+  .footer-letter,
+  .exp-row,
+  .panel-hairline {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
   }

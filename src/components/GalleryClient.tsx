@@ -22,14 +22,14 @@ export function GalleryClient() {
                   aria-label={`Inspect photograph: ${item.caption}`}
                 >
                   <div
-                    className={
+                    className={`card-photo-frame ${
                       item.orientation === "portrait" ? "aspect-[3/4]" : "aspect-[3/2]"
-                    }
+                    }`}
                   >
                     <img
                       src={item.image}
                       alt={item.caption}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      className="card-photo-media"
                     />
                   </div>
                 </button>

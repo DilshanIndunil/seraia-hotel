@@ -27,13 +27,13 @@ export default function OffersPage() {
               <Reveal key={offer.slug} delay={(idx % 2) * 80}>
                 <Link
                   href={`/offers/${offer.slug}`}
-                  className="group grid grid-cols-1 sm:grid-cols-12 border border-[var(--line)] bg-[var(--white)] transition-colors hover:border-[var(--line-strong)] h-full"
+                  className="group grid grid-cols-1 sm:grid-cols-12 border border-[var(--line)] bg-[var(--white)] transition-all duration-350 hover:border-[var(--ink)] h-full"
                 >
-                  <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:h-[260px] lg:h-full overflow-hidden bg-[var(--stone)]">
+                  <div className="card-photo-frame sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:h-[260px] lg:h-full">
                     <img
                       src={offer.image}
                       alt={offer.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="card-photo-media"
                     />
                   </div>
                   <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">

@@ -12,12 +12,12 @@ export function RoomCard({
   return (
     <Link
       href={`/rooms/${room.slug}`}
-      className="dual-photo-card group h-full flex flex-col"
+      className="dual-photo-card group flex h-full flex-col"
     >
       <div
         className={`dual-photo w-full ${
           featuredTall
-            ? "aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-[420px]"
+            ? "aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-[600px]"
             : "aspect-[4/3]"
         }`}
       >
@@ -28,7 +28,7 @@ export function RoomCard({
         />
         <img
           src={room.hoverImage}
-          alt={`Outside ${room.name} at Seraia`}
+          alt={`${room.name} view and veranda at Seraia`}
           className="dual-photo-secondary"
         />
       </div>
@@ -38,9 +38,15 @@ export function RoomCard({
           <h3
             className={`${
               featuredTall ? "type-h3" : "type-h4"
-            } text-[var(--ink)] group-hover:opacity-75 transition-opacity`}
+            } text-[var(--ink)] inline-flex items-baseline gap-2 transition-opacity duration-300 group-hover:opacity-70`}
           >
-            {room.name}
+            <span>{room.name}</span>
+            <span
+              className="text-[16px] text-[var(--muted)] opacity-0 -translate-x-1.5 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:translate-x-0"
+              aria-hidden="true"
+            >
+              →
+            </span>
           </h3>
           <p className="type-caption mt-1">
             {room.category} · {room.size} · {room.guests}
@@ -50,7 +56,7 @@ export function RoomCard({
           <p
             className={`${
               featuredTall ? "text-[22px] sm:text-[26px]" : "text-[19px] sm:text-[21px]"
-            } leading-none text-[var(--ink)]`}
+            } leading-none text-[var(--ink)] transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5`}
             style={{ fontFamily: "var(--font-serif)" }}
           >
             ${room.price.toLocaleString("en-US")}

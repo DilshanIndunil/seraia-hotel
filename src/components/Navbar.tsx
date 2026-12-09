@@ -136,7 +136,7 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative text-[15px] font-medium leading-[1.2] transition-opacity duration-200 hover:opacity-70 ${
+                    className={`relative text-[15px] font-medium leading-[1.2] transition-opacity duration-300 hover:opacity-55 ${
                       active
                         ? "after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-1.5 after:h-[1px] after:bg-current"
                         : ""
@@ -190,28 +190,34 @@ export function Navbar() {
                 )}
               </div>
 
-              {/* Circular Light/Dark Theme Toggle */}
+              {/* Circular Light/Dark Theme Toggle with Micro-Rotation */}
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 cursor-pointer ${
+                className={`group inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:scale-[1.06] cursor-pointer ${
                   isOverDarkHero
                     ? "border-[rgba(243,240,234,0.42)] hover:border-[var(--foam)] hover:bg-white/10"
                     : "border-[var(--line)] hover:border-[var(--ink)] hover:bg-[var(--subtle-tint)]"
                 }`}
               >
                 {theme === "light" ? (
-                  <Moon className="h-4 w-4" strokeWidth={1.6} />
+                  <Moon
+                    className="h-4 w-4 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-12"
+                    strokeWidth={1.6}
+                  />
                 ) : (
-                  <Sun className="h-4 w-4" strokeWidth={1.6} />
+                  <Sun
+                    className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45"
+                    strokeWidth={1.6}
+                  />
                 )}
               </button>
 
               {/* Phone */}
               <a
                 href={BRAND.phoneHref}
-                className="hidden xl:inline-block text-[14px] font-medium opacity-90 hover:opacity-70 transition-opacity whitespace-nowrap"
+                className="hidden xl:inline-block text-[14px] font-medium opacity-90 hover:opacity-55 transition-opacity duration-300 whitespace-nowrap"
               >
                 {BRAND.phone}
               </a>

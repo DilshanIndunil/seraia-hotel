@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   Bike,
@@ -31,19 +31,28 @@ import { DINING_DATA } from "@/data/house";
 import { BrandMark } from "./BrandMark";
 import { EditorialButton, EditorialLink } from "./EditorialButton";
 import {
+  CharReveal,
   CountUpNumber,
+  HeroDisplayTitle,
   HeroScrollStage,
+  ParallaxOffset,
+  ParallaxPhoto,
   Reveal,
   ScrollScrubQuote,
   SplitHeading,
+  StickyPillarPanel,
 } from "./MotionPrimitives";
+import { ExperiencesHoverList } from "./ExperiencesHoverList";
 import { RoomCard } from "./RoomCard";
 import { FaqAccordion } from "./FaqAccordion";
 import { SeaCtaBanner } from "./SeaCtaBanner";
 import { useSite } from "./SiteContext";
 
 function PerkIcon({ kind }: { kind: string }) {
-  const props = { className: "h-[22px] w-[22px] text-[var(--ink)]", strokeWidth: 1.4 };
+  const props = {
+    className: "benefit-cell-icon h-[22px] w-[22px] text-[var(--ink)]",
+    strokeWidth: 1.4,
+  };
   switch (kind) {
     case "croissant":
       return <Croissant {...props} />;
@@ -65,7 +74,6 @@ function PerkIcon({ kind }: { kind: string }) {
 export function HomeClient() {
   const { locale } = useSite();
   const dict = DICTIONARY[locale];
-  const [hoveredExpIndex, setHoveredExpIndex] = useState<number | null>(null);
 
   const [tallRoom, ...gridRooms] = HOME_FEATURED_ROOMS;
   const homeOffers = OFFERS.slice(0, 2);
@@ -74,9 +82,9 @@ export function HomeClient() {
 
   return (
     <div className="bg-[var(--paper)] text-[var(--body)]">
-      {/* 1. FULL-VIEWPORT EDITORIAL HERO WITH --hp SCROLL-OUT & SINGLE-FETCH <picture> */}
+      {/* 1. FULL-VIEWPORT EDITORIAL HERO WITH BLUR-TO-SHARP H1, CHAR WATERFALL & PARALLAX */}
       <HeroScrollStage className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-end bg-[var(--night)]">
-        {/* Single-Download Responsive Hero Picture (P2-7 + Safeguard #4 + #9) */}
+        {/* Single-Download Responsive Hero Picture + Scroll Parallax */}
         <picture className="hero-picture-shell">
           <source media="(max-width: 767px)" srcSet="/images/hero-home-mobile.jpg" />
           <img
@@ -86,7 +94,7 @@ export function HomeClient() {
           />
         </picture>
 
-        {/* Balanced Dark Vignette Scrims (Crisp Foam Contrast Across All Viewports) */}
+        {/* Balanced Dark Vignette Scrims */}
         <div
           className="absolute inset-0 md:hidden"
           style={{
@@ -105,37 +113,70 @@ export function HomeClient() {
         />
 
         <div className="container-editorial hero-scroll-copy relative z-10 pt-[230px] pb-16 md:pt-28 md:pb-20 lg:pb-24">
-          {/* Desktop Flanking Metadata Row in Editorial Serif */}
+          {/* Desktop Flanking Metadata Row — Character-by-Character Editorial Reveal */}
           <div
             className="hidden md:flex items-center justify-between text-[15px] leading-[1.45] text-[var(--foam)]/92 mb-12 lg:mb-14"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <div>
-              <p className="text-[var(--foam)]">{dict.hero.since}</p>
-              <p className="text-[13px] font-sans text-[var(--foam)]/78">{dict.hero.location}</p>
+              <CharReveal
+                key={`since-${locale}`}
+                text={dict.hero.since}
+                immediate
+                baseDelay={120}
+                charStepMs={16}
+                className="text-[var(--foam)]"
+              />
+              <CharReveal
+                key={`loc-${locale}`}
+                text={dict.hero.location}
+                immediate
+                baseDelay={220}
+                charStepMs={10}
+                className="text-[13px] font-sans text-[var(--foam)]/78"
+              />
             </div>
             <div className="text-right">
-              <p className="text-[var(--foam)]">{dict.hero.reviews}</p>
-              <p className="text-[13px] font-sans text-[var(--foam)]/78">{dict.hero.platforms}</p>
+              <CharReveal
+                key={`rev-${locale}`}
+                text={dict.hero.reviews}
+                immediate
+                baseDelay={160}
+                charStepMs={12}
+                className="text-[var(--foam)]"
+              />
+              <CharReveal
+                key={`plat-${locale}`}
+                text={dict.hero.platforms}
+                immediate
+                baseDelay={280}
+                charStepMs={9}
+                className="text-[13px] font-sans text-[var(--foam)]/78"
+              />
             </div>
           </div>
 
-          {/* Centered Display H1 */}
+          {/* Centered Display H1 — Word-by-Word Blur-to-Sharp Entrance */}
           <div className="mx-auto max-w-[920px] text-center">
-            <h1 className="type-display text-[var(--foam)]">
-              <span className="block">
-                {dict.hero.headlineLine1Pre}
-                <em className="italic">{dict.hero.headlineItalic}</em>
-                {dict.hero.headlineLine1Post}
-              </span>
-              <span className="block mt-1">{dict.hero.headlineLine2}</span>
-            </h1>
+            <HeroDisplayTitle
+              key={`hero-h1-${locale}`}
+              line1Pre={dict.hero.headlineLine1Pre}
+              line1Italic={dict.hero.headlineItalic}
+              line1Post={dict.hero.headlineLine1Post}
+              line2={dict.hero.headlineLine2}
+              className="type-display text-[var(--foam)]"
+            />
 
-            <p className="type-lead mx-auto mt-6 max-w-[610px] text-[var(--foam)]/92">
-              {dict.hero.subcopy}
-            </p>
+            <CharReveal
+              key={`hero-sub-${locale}`}
+              text={dict.hero.subcopy}
+              immediate
+              baseDelay={260}
+              charStepMs={7}
+              className="type-lead mx-auto mt-6 max-w-[610px] text-[var(--foam)]/92"
+            />
 
-            {/* Dual CTA Pair (Safeguard #8: compact padding on 375px so zero clipping) */}
+            {/* Dual CTA Pair */}
             <div className="mt-8 md:mt-10 grid grid-cols-2 sm:inline-flex items-center justify-center gap-3 w-full sm:w-auto">
               <EditorialButton
                 href="/book"
@@ -156,7 +197,7 @@ export function HomeClient() {
         </div>
       </HeroScrollStage>
 
-      {/* 2. INFINITE OFFERS TICKER STRIP (Masked edges + BrandMark separators) */}
+      {/* 2. INFINITE OFFERS TICKER STRIP (Masked edges + Hover Pause + Opacity Response) */}
       <section
         aria-label="Seasonal offers"
         className="border-b border-[var(--line)] bg-[var(--paper)] py-5"
@@ -172,7 +213,7 @@ export function HomeClient() {
                   <React.Fragment key={`${dup}-${offer.slug}`}>
                     <Link
                       href={`/offers/${offer.slug}`}
-                      className="group flex flex-col items-center justify-center px-9 sm:px-12 text-center transition-opacity hover:opacity-70"
+                      className="group flex flex-col items-center justify-center px-9 sm:px-12 text-center transition-all duration-300 hover:opacity-55"
                     >
                       <span
                         className="text-[14px] sm:text-[15px] italic tracking-[0.06em] text-[var(--ink)] uppercase"
@@ -201,7 +242,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 3. EDITORIAL HOUSE INTRO + BEFORE/AFTER POLAROID COLLAGE + 4 COUNT-UP STATS */}
+      {/* 3. EDITORIAL HOUSE INTRO + PARALLAX POLAROID COLLAGE + 4 COUNT-UP STATS */}
       <section className="py-20 md:py-32 lg:py-36">
         <div className="container-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -211,11 +252,13 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2 text-balance"
               />
-              <Reveal delay={120}>
-                <p className="type-lead mt-6 max-w-[540px] text-[var(--body)]">
-                  A coastal manor from 1824 near Galle Fort, twenty-two rooms, a pool
-                  among the frangipani trees and the reef coves five minutes away.
-                </p>
+              <CharReveal
+                text="A coastal manor from 1824 near Galle Fort, twenty-two rooms, a pool among the frangipani trees and the reef coves five minutes away."
+                baseDelay={140}
+                charStepMs={7}
+                className="type-lead mt-6 max-w-[540px] text-[var(--body)]"
+              />
+              <Reveal delay={200}>
                 <p className="type-small mt-6 text-[var(--muted)]">
                   {BRAND.hosts}, who have kept the house since 2017
                 </p>
@@ -225,26 +268,30 @@ export function HomeClient() {
               </Reveal>
             </div>
 
-            {/* Overlapping Restored + 2017 Archival Inset Collage */}
+            {/* Overlapping Restored + Differential-Parallax 2017 Archival Inset Collage */}
             <div className="lg:col-span-6">
-              <Reveal delay={160}>
+              <Reveal delay={140}>
                 <div className="relative pl-6 pb-8 sm:pl-14 sm:pb-10">
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--stone)]">
-                    <img
-                      src="/images/manor-today.jpg"
-                      alt="Restored 1824 coral-lime manor house at Seraia today"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="absolute left-0 bottom-0 w-[44%] max-w-[240px] bg-white p-2 sm:p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.14)]">
-                    <div className="aspect-[4/3] w-full overflow-hidden">
-                      <img
-                        src="/images/manor-before.jpg"
-                        alt="The unrestored 1824 manor house in 2017 before restoration"
-                        className="h-full w-full object-cover"
-                      />
+                  <ParallaxPhoto
+                    src="/images/manor-today.jpg"
+                    alt="Restored 1824 coral-lime manor house at Seraia today"
+                    className="aspect-[4/5] w-full"
+                    strength={24}
+                  />
+                  <ParallaxOffset
+                    distance={30}
+                    className="absolute left-0 bottom-0 w-[44%] max-w-[240px]"
+                  >
+                    <div className="bg-white p-2 sm:p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.16)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-rotate-1 hover:scale-[1.03]">
+                      <div className="aspect-[4/3] w-full overflow-hidden">
+                        <img
+                          src="/images/manor-before.jpg"
+                          alt="The unrestored 1824 manor house in 2017 before restoration"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  </ParallaxOffset>
                 </div>
                 <p className="type-caption mt-4 max-w-[500px]">
                   The house today, and in 2017, the spring Anushka and Devinda bought it,
@@ -257,8 +304,8 @@ export function HomeClient() {
           {/* 4-Column Count-Up Stats Strip */}
           <div className="mt-16 md:mt-24 border-y border-[var(--line)] py-10 md:py-12">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
-              {HOME_STATS.map((stat) => (
-                <div key={stat.label}>
+              {HOME_STATS.map((stat, idx) => (
+                <Reveal key={stat.label} delay={idx * 65}>
                   <p
                     className="text-[38px] sm:text-[46px] leading-none tracking-[-0.02em] text-[var(--ink)]"
                     style={{ fontFamily: "var(--font-serif)" }}
@@ -270,7 +317,7 @@ export function HomeClient() {
                     />
                   </p>
                   <p className="type-small mt-2.5 text-[var(--muted)]">{stat.label}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -304,31 +351,28 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. FOUR FULL-VIEWPORT STICKY STACKING EDITORIAL PANELS */}
+      {/* 5. FOUR FULL-VIEWPORT STICKY STACKING EDITORIAL PANELS (Bg Scale + Depth Compression + Hairline Grow) */}
       <section aria-label="House pillars" className="relative">
         {FOUR_PILLARS.map((panel, idx) => (
-          <div
+          <StickyPillarPanel
             key={panel.id}
-            className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center bg-[var(--stone)]"
-            style={{ zIndex: 10 + idx }}
+            image={panel.image}
+            alt={`${panel.title} at Seraia`}
+            zIndex={10 + idx}
           >
-            <img
-              src={panel.image}
-              alt={`${panel.title} at Seraia`}
-              className="absolute inset-0 z-0 h-full w-full object-cover"
-            />
-            <div
-              className="panel-editorial-scrim absolute inset-0 z-[1] pointer-events-none"
-              aria-hidden="true"
-            />
-            <div className="container-editorial relative z-10 text-center">
-              <div className="mx-auto max-w-[660px] flex flex-col items-center">
-                <span className="type-pillar-prefix">{panel.prefix}</span>
-                <h2 className="type-pillar-display">{panel.title}</h2>
-                <div
-                  className="my-7 h-14 sm:h-16 w-[1px] bg-[var(--ink)]/70"
-                  aria-hidden="true"
-                />
+            <div className="mx-auto max-w-[660px] flex flex-col items-center">
+              <span className="type-pillar-prefix">{panel.prefix}</span>
+              <SplitHeading
+                text={panel.title}
+                as="h2"
+                className="type-pillar-display"
+                wordStepMs={90}
+              />
+              <div
+                className="panel-hairline my-7 h-14 sm:h-16 w-[1px] bg-[var(--ink)]/70"
+                aria-hidden="true"
+              />
+              <Reveal delay={120}>
                 <p className="type-lead max-w-[520px] text-[var(--ink)]">
                   {panel.description}
                 </p>
@@ -340,13 +384,13 @@ export function HomeClient() {
                     {panel.linkLabel}
                   </EditorialLink>
                 </div>
-              </div>
+              </Reveal>
             </div>
-          </div>
+          </StickyPillarPanel>
         ))}
       </section>
 
-      {/* 6. DIRECT BOOKING BENEFITS GRID (Curtain sliding smoothly over Panel #4) */}
+      {/* 6. DIRECT BOOKING BENEFITS GRID (Animated Hairline Sweep on Hover) */}
       <section className="relative z-20 bg-[var(--stone)] py-24 md:py-36">
         <div className="container-editorial">
           <SplitHeading
@@ -357,8 +401,8 @@ export function HomeClient() {
 
           <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {DIRECT_PERKS.map((perk, idx) => (
-              <Reveal key={perk.title} delay={idx * 35}>
-                <div className="border-t border-[var(--line-strong)]/65 pt-7">
+              <Reveal key={perk.title} delay={idx * 45}>
+                <div className="benefit-cell">
                   <PerkIcon kind={perk.icon} />
                   <h3 className="type-h4 mt-5 text-[var(--ink)]">{perk.title}</h3>
                   <p className="type-small mt-2.5 text-[var(--body)]">
@@ -371,17 +415,16 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 7. COURTYARD PHOTO & SCROLL-SCRUBBED EDITORIAL STATEMENT */}
+      {/* 7. COURTYARD PARALLAX PHOTO & SCROLL-SCRUBBED BLUR-TO-SHARP STATEMENT */}
       <section className="relative z-20 bg-[var(--paper)] py-24 md:py-36">
         <div className="container-editorial">
           <Reveal>
-            <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-              <img
-                src="/images/courtyard-table.jpg"
-                alt="The courtyard at Seraia with the long teak breakfast table under the vine"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <ParallaxPhoto
+              src="/images/courtyard-table.jpg"
+              alt="The courtyard at Seraia with the long teak breakfast table under the vine"
+              className="aspect-[16/9] w-full"
+              strength={38}
+            />
           </Reveal>
 
           <div className="mt-12 md:mt-16 max-w-[1040px]">
@@ -400,16 +443,15 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 8. RESTAURANT SPOTLIGHT (50% Edge-to-Edge Left Photo / 50% Padded Right) */}
+      {/* 8. RESTAURANT SPOTLIGHT (50% Edge-to-Edge Left Parallax Photo / 50% Padded Right) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
-          <div className="aspect-[4/4] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[680px] overflow-hidden bg-[var(--stone)]">
-            <img
-              src={verandaVenue.image}
-              alt="Veranda restaurant inside the old vaulted spice storehouse at Seraia"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src={verandaVenue.image}
+            alt="Veranda restaurant inside the old vaulted spice storehouse at Seraia"
+            className="aspect-[4/4] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[680px]"
+            strength={36}
+          />
 
           <div className="flex items-center px-5 py-14 sm:px-10 lg:px-16 xl:px-24">
             <div className="max-w-[520px] w-full">
@@ -444,7 +486,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 9. INTERACTIVE EXPERIENCES LIST WITH FLOATING CENTER HOVER IMAGE */}
+      {/* 9. INTERACTIVE EXPERIENCES LIST (Mouse-Y Spring Floating Preview + 0.38 Sibling Dimming) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -462,62 +504,22 @@ export function HomeClient() {
             </EditorialButton>
           </div>
 
-          <div
-            className="relative border-t border-[var(--line)]"
-            onMouseLeave={() => setHoveredExpIndex(null)}
-          >
-            {/* Floating Portrait Preview Card (Desktop Hover Signature — Shifted Right for Zero Title Overlap) */}
-            <div
-              className={`hidden lg:block pointer-events-none absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[260px] h-[330px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.22)] transition-opacity duration-350 ${
-                hoveredExpIndex !== null ? "opacity-100" : "opacity-0"
-              }`}
-              aria-hidden="true"
-            >
-              {EXPERIENCES.map((exp, idx) => (
-                <img
-                  key={exp.slug}
-                  src={exp.image}
-                  alt=""
-                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-400 ${
-                    hoveredExpIndex === idx ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {EXPERIENCES.map((exp, idx) => (
-              <Link
-                key={exp.slug}
-                href={`/experiences/${exp.slug}`}
-                onMouseEnter={() => setHoveredExpIndex(idx)}
-                onFocus={() => setHoveredExpIndex(idx)}
-                className="group relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--line)] py-6 sm:py-7 transition-colors hover:bg-[var(--subtle-tint)] px-2 -mx-2"
-              >
-                <span className="type-h3 text-[var(--ink)] transition-transform duration-300 group-hover:translate-x-2">
-                  {exp.title}
-                </span>
-                <span className="type-eyebrow shrink-0">
-                  {exp.duration} · {exp.price}
-                </span>
-              </Link>
-            ))}
-          </div>
+          <ExperiencesHoverList items={EXPERIENCES} />
         </div>
       </section>
 
-      {/* 10. PRIVATE GATHERINGS 60/40 SPLIT */}
+      {/* 10. PRIVATE GATHERINGS 60/40 SPLIT WITH PARALLAX */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
               <Reveal>
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--stone)]">
-                  <img
-                    src="/images/gatherings-courtyard.jpg"
-                    alt="Arched limewashed courtyard set for a candlelit long-table dinner"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+                <ParallaxPhoto
+                  src="/images/gatherings-courtyard.jpg"
+                  alt="Arched limewashed courtyard set for a candlelit long-table dinner"
+                  className="aspect-[4/3] w-full"
+                  strength={32}
+                />
               </Reveal>
             </div>
             <div className="lg:col-span-5">
@@ -577,8 +579,8 @@ export function HomeClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-9 lg:gap-11">
             {FEATURED_REVIEWS.map((review, idx) => (
-              <Reveal key={review.author} delay={idx * 80}>
-                <article className="border-t border-[var(--line)] pt-7 flex flex-col h-full">
+              <Reveal key={review.author} delay={idx * 85}>
+                <article className="benefit-cell flex flex-col h-full">
                   <div className="flex items-center gap-0.5 text-[var(--ink)]" aria-hidden="true">
                     {[0, 1, 2, 3, 4].map((i) => (
                       <Star key={i} className="h-3.5 w-3.5 fill-current" strokeWidth={1.2} />
@@ -631,7 +633,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 12. SEASONAL OFFERS 2-UP HORIZONTAL CARDS */}
+      {/* 12. SEASONAL OFFERS 2-UP HORIZONTAL CARDS (Synchronized Photo Scale + Overlay) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -650,27 +652,35 @@ export function HomeClient() {
               <Reveal key={offer.slug} delay={idx * 90}>
                 <Link
                   href={`/offers/${offer.slug}`}
-                  className="group grid grid-cols-1 sm:grid-cols-12 border border-[var(--line)] bg-[var(--white)] transition-colors hover:border-[var(--line-strong)] h-full"
+                  className="group grid grid-cols-1 sm:grid-cols-12 border border-[var(--line)] bg-[var(--white)] transition-all duration-350 hover:border-[var(--ink)] h-full"
                 >
-                  <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:h-[260px] lg:h-full overflow-hidden bg-[var(--stone)]">
+                  <div className="card-photo-frame sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:h-[260px] lg:h-full">
                     <img
                       src={offer.image}
                       alt={offer.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="card-photo-media"
                     />
                   </div>
                   <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                     <div>
                       <p className="type-eyebrow">{offer.validDates}</p>
-                      <h3 className="type-h3 mt-2 text-[var(--ink)]">{offer.title}</h3>
+                      <h3 className="type-h3 mt-2 text-[var(--ink)] transition-opacity duration-300 group-hover:opacity-75">
+                        {offer.title}
+                      </h3>
                       <p className="type-small mt-3 text-[var(--body)]">{offer.summary}</p>
                     </div>
                     <div className="mt-7 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
                       <span className="text-[14px] font-medium text-[var(--ink)]">
                         {offer.perkLabel}
                       </span>
-                      <span className="text-[14px] font-medium text-[var(--ink)] underline underline-offset-4 decoration-[var(--line-strong)] group-hover:decoration-[var(--ink)]">
-                        See the offer
+                      <span className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink)] underline underline-offset-4 decoration-[var(--line-strong)] group-hover:decoration-[var(--ink)]">
+                        <span>See the offer</span>
+                        <span
+                          className="inline-block transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -736,7 +746,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 14. JOURNAL STORIES 3-COLUMN GRID */}
+      {/* 14. JOURNAL STORIES 3-COLUMN GRID (Synchronized Scale + Editorial Overlay) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -748,19 +758,19 @@ export function HomeClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-9">
             {homeJournal.map((article, idx) => (
-              <Reveal key={article.slug} delay={idx * 75}>
+              <Reveal key={article.slug} delay={idx * 80}>
                 <Link href={`/journal/${article.slug}`} className="group block">
-                  <div className="aspect-[3/2] w-full overflow-hidden bg-[var(--stone)]">
+                  <div className="card-photo-frame aspect-[3/2] w-full">
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="card-photo-media"
                     />
                   </div>
                   <p className="type-caption mt-4">
                     {article.category} · {article.readTime}
                   </p>
-                  <h3 className="type-h4 mt-1.5 text-[var(--ink)] group-hover:opacity-75 transition-opacity">
+                  <h3 className="type-h4 mt-1.5 text-[var(--ink)] transition-opacity duration-300 group-hover:opacity-65">
                     {article.title}
                   </h3>
                   <p className="type-small mt-2 text-[var(--body)]">{article.excerpt}</p>
@@ -800,7 +810,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 16. CLOSING FULL-BLEED SEA CTA */}
+      {/* 16. CLOSING FULL-BLEED SEA CTA WITH PARALLAX */}
       <div className="relative z-20">
         <SeaCtaBanner
           heading={dict.home.ctaHeading}
@@ -810,7 +820,7 @@ export function HomeClient() {
         />
       </div>
 
-      {/* 17. INSTAGRAM HORIZONTAL MARQUEE */}
+      {/* 17. INSTAGRAM HORIZONTAL MARQUEE (Zoom + Luminance Hover + Smooth Pause) */}
       <section className="relative z-20 bg-[var(--paper)] py-20 md:py-28">
         <div className="container-editorial mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -845,12 +855,12 @@ export function HomeClient() {
                     href={BRAND.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group block h-[220px] w-[220px] sm:h-[290px] sm:w-[290px] shrink-0 overflow-hidden bg-[var(--stone)]"
+                    className="group card-photo-frame block h-[220px] w-[220px] sm:h-[290px] sm:w-[290px] shrink-0"
                   >
                     <img
                       src={photo.src}
                       alt={photo.alt}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                      className="card-photo-media"
                     />
                   </a>
                 ))}

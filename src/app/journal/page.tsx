@@ -26,11 +26,11 @@ export default function JournalPage() {
             {JOURNAL_ARTICLES.map((article, idx) => (
               <Reveal key={article.slug} delay={(idx % 3) * 70}>
                 <Link href={`/journal/${article.slug}`} className="group block">
-                  <div className="aspect-[3/2] w-full overflow-hidden bg-[var(--stone)]">
+                  <div className="card-photo-frame aspect-[3/2] w-full">
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="card-photo-media"
                     />
                   </div>
                   <p className="type-caption mt-4">
