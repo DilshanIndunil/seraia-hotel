@@ -4,7 +4,7 @@ import { BRAND, TRAVEL_DISTANCES } from "@/data/brand";
 import { NEARBY_PLACES } from "@/data/house";
 import { PageHeader } from "@/components/PageHeader";
 import { EditorialButton } from "@/components/EditorialButton";
-import { Reveal, SplitHeading } from "@/components/MotionPrimitives";
+import { ParallaxPhoto, Reveal, SplitHeading } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export const metadata: Metadata = {
@@ -99,23 +99,25 @@ export default function LocationPage() {
             {NEARBY_PLACES.map((spot) => (
               <div
                 key={spot.name}
-                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--line)] py-5"
+                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--line)] py-5 px-2 -mx-2 transition-colors duration-300 hover:bg-[var(--subtle-tint)]"
               >
-                <h3 className="type-h4 text-[var(--ink)]">{spot.name}</h3>
-                <p className="type-eyebrow">
+                <div>
+                  <h3 className="type-h4 text-[var(--ink)]">{spot.name}</h3>
+                  <p className="type-small mt-1 text-[var(--body)]">{spot.note}</p>
+                </div>
+                <p className="type-eyebrow shrink-0">
                   {spot.category} · {spot.time}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 aspect-[16/9] w-full overflow-hidden bg-[var(--paper)]">
-            <img
-              src="/images/location-cove.jpg"
-              alt="Calm turquoise coral reef pools near Thalpe, Galle"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/location-cove.jpg"
+            alt="Calm turquoise coral reef pools near Thalpe, Galle"
+            className="mt-16 aspect-[16/9] w-full"
+            strength={34}
+          />
           <p className="type-caption mt-4">
             Thalpe reef pools at low tide — five minutes on foot from our garden gate.
           </p>
@@ -124,7 +126,7 @@ export default function LocationPage() {
 
       <SeaCtaBanner
         heading="Easy to reach, hard to leave."
-        body="Private transfers from Colombo Airport ($115) or eight minutes from Koggala seaplane base."
+        body="Private transfers from Colombo Airport ($135) or fifteen minutes from Koggala Lake."
         primaryLabel="Check availability"
         primaryHref="/book"
         secondaryLabel="Book a transfer"

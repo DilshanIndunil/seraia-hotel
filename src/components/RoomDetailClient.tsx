@@ -41,13 +41,13 @@ export function RoomDetailClient({ room }: { room: RoomItem }) {
           <button
             type="button"
             onClick={() => setLightboxIdx(0)}
-            className="lg:col-span-8 aspect-[16/10] overflow-hidden bg-[var(--stone)] cursor-zoom-in group text-left"
+            className="lg:col-span-8 card-photo-frame aspect-[16/10] cursor-zoom-in group text-left"
             aria-label={`Open ${room.name} primary photograph`}
           >
             <img
               src={room.gallery[0]}
               alt={`${room.name} primary view`}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              className="card-photo-media"
             />
           </button>
 
@@ -55,25 +55,25 @@ export function RoomDetailClient({ room }: { room: RoomItem }) {
             <button
               type="button"
               onClick={() => setLightboxIdx(1)}
-              className="aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden bg-[var(--stone)] cursor-zoom-in group text-left"
+              className="card-photo-frame aspect-[4/3] lg:aspect-auto lg:h-full cursor-zoom-in group text-left"
               aria-label={`Open ${room.name} exterior photograph`}
             >
               <img
                 src={room.gallery[1]}
                 alt={`${room.name} terrace view`}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="card-photo-media"
               />
             </button>
             <button
               type="button"
               onClick={() => setLightboxIdx(2)}
-              className="aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden bg-[var(--stone)] cursor-zoom-in group text-left"
+              className="card-photo-frame aspect-[4/3] lg:aspect-auto lg:h-full cursor-zoom-in group text-left"
               aria-label={`Open ${room.name} house detail photograph`}
             >
               <img
                 src={room.gallery[2]}
                 alt={`${room.name} house detail`}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="card-photo-media"
               />
             </button>
           </div>

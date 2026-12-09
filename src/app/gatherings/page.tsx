@@ -3,7 +3,7 @@ import React from "react";
 import { GATHERINGS_DATA } from "@/data/house";
 import { PageHeader } from "@/components/PageHeader";
 import { GatheringsFormClient } from "@/components/GatheringsFormClient";
-import { Reveal, SplitHeading } from "@/components/MotionPrimitives";
+import { ParallaxPhoto, Reveal, SplitHeading } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export const metadata: Metadata = {
@@ -22,13 +22,12 @@ export default function GatheringsPage() {
 
       <section className="bg-[var(--paper)] pb-20 md:pb-28">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-            <img
-              src="/images/gatherings-courtyard.jpg"
-              alt="The arched courtyard at Seraia set for an eighty-guest candlelit dinner"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/gatherings-courtyard.jpg"
+            alt="The arched courtyard at Seraia set for an eighty-guest candlelit dinner"
+            className="aspect-[16/9] w-full"
+            strength={34}
+          />
           <p className="type-caption mt-4">The courtyard, set for eighty at dusk.</p>
         </div>
       </section>
@@ -44,7 +43,7 @@ export default function GatheringsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
             {GATHERINGS_DATA.formats.map((format, idx) => (
               <Reveal key={format.title} delay={idx * 80}>
-                <div className="border-t border-[var(--line)] pt-7 flex flex-col h-full">
+                <div className="benefit-cell flex flex-col h-full">
                   <h3 className="type-h3 text-[var(--ink)]">{format.title}</h3>
                   <p className="type-small mt-4 text-[var(--body)] flex-1">
                     {format.description}

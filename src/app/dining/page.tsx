@@ -3,7 +3,7 @@ import React from "react";
 import { DINING_DATA } from "@/data/house";
 import { PageHeader } from "@/components/PageHeader";
 import { EditorialButton } from "@/components/EditorialButton";
-import { Reveal, SplitHeading } from "@/components/MotionPrimitives";
+import { ParallaxPhoto, Reveal, SplitHeading } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export const metadata: Metadata = {
@@ -22,13 +22,12 @@ export default function DiningPage() {
 
       <section className="bg-[var(--paper)] pb-20 md:pb-28">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-            <img
-              src="/images/courtyard-table.jpg"
-              alt="Breakfast laid on the long teak table under the courtyard vine"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/courtyard-table.jpg"
+            alt="Breakfast laid on the long teak table under the courtyard vine"
+            className="aspect-[16/9] w-full"
+            strength={34}
+          />
           <p className="type-caption mt-4">
             Breakfast on the courtyard veranda, from seven-thirty until eleven.
           </p>
@@ -47,20 +46,19 @@ export default function DiningPage() {
                       reverse ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--stone)]">
-                      <img
-                        src={venue.image}
-                        alt={`${venue.name} at Seraia`}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
+                    <ParallaxPhoto
+                      src={venue.image}
+                      alt={`${venue.name} at Seraia`}
+                      className="aspect-[4/3] w-full"
+                      strength={26}
+                    />
                   </div>
                   <div
                     className={`lg:col-span-6 ${
                       reverse ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <h2 className="type-h2">{venue.name}</h2>
+                    <SplitHeading text={venue.name} as="h2" className="type-h2" />
                     <p className="type-body mt-5 text-[var(--body)]">{venue.story}</p>
                     <dl className="mt-8 border-t border-[var(--line)]">
                       {venue.hours.map((row) => (
@@ -111,7 +109,7 @@ export default function DiningPage() {
                     {course.items.map((dish) => (
                       <div
                         key={dish.name}
-                        className="flex items-baseline justify-between gap-6 border-b border-[var(--line)] py-4 text-[15px]"
+                        className="flex items-baseline justify-between gap-6 border-b border-[var(--line)] py-4 px-2 -mx-2 text-[15px] transition-colors duration-300 hover:bg-[var(--subtle-tint)]"
                       >
                         <span className="text-[var(--ink)]">{dish.name}</span>
                         <span className="shrink-0 font-medium text-[var(--ink)]">

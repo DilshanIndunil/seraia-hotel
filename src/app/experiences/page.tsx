@@ -43,8 +43,14 @@ export default function ExperiencesPage() {
                   </div>
                   <div className="pt-4 flex items-baseline justify-between gap-4">
                     <div>
-                      <h2 className="type-h4 text-[var(--ink)] group-hover:opacity-75 transition-opacity">
-                        {exp.title}
+                      <h2 className="type-h4 text-[var(--ink)] inline-flex items-baseline gap-2 transition-opacity duration-300 group-hover:opacity-70">
+                        <span>{exp.title}</span>
+                        <span
+                          className="text-[16px] text-[var(--muted)] opacity-0 -translate-x-1.5 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:translate-x-0"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
                       </h2>
                       <p className="type-caption mt-1">{exp.duration}</p>
                     </div>

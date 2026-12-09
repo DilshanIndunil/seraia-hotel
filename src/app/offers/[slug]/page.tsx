@@ -3,6 +3,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { OFFERS, getOfferBySlug } from "@/data/offers";
 import { PageHeader } from "@/components/PageHeader";
+import { ParallaxPhoto } from "@/components/MotionPrimitives";
 import { EditorialButton } from "@/components/EditorialButton";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
@@ -45,13 +46,12 @@ export default async function OfferDetailPage({
 
       <section className="bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)] mb-14 md:mb-18">
-            <img
-              src={offer.image}
-              alt={offer.title}
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src={offer.image}
+            alt={offer.title}
+            className="aspect-[16/9] w-full mb-14 md:mb-18"
+            strength={34}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-7 space-y-10">

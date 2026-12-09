@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import React from "react";
 import { ABOUT_DATA } from "@/data/house";
 import { PageHeader } from "@/components/PageHeader";
-import { Reveal, SplitHeading } from "@/components/MotionPrimitives";
+import { ParallaxPhoto, Reveal, SplitHeading } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export const metadata: Metadata = {
   title: "About — The 1824 Manor, Our Family & Team",
   description:
-    "How Anushka and Rohan de Silva restored an 1824 coastal manor in Thalpe, near Galle Fort, with hand-slaked coral lime, aged teak and local craftspeople.",
+    "How Anushka and Devinda Fernando restored an 1824 coastal manor in Thalpe, near Galle Fort, with hand-slaked coral lime, aged teak and local craftspeople.",
 };
 
 export default function AboutPage() {
@@ -22,13 +22,12 @@ export default function AboutPage() {
       {/* Full-Width Manor Photograph */}
       <section className="bg-[var(--paper)] pb-20 md:pb-28">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-            <img
-              src="/images/manor-today.jpg"
-              alt="The restored 1824 coastal manor house at Seraia"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/manor-today.jpg"
+            alt="The restored 1824 coastal manor house at Seraia"
+            className="aspect-[16/9] w-full"
+            strength={34}
+          />
           <p className="type-caption mt-4">
             The east facade in morning sun, after three years of limewash and timber
             restoration.
@@ -91,16 +90,18 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-9 lg:gap-11">
             {ABOUT_DATA.team.map((member, idx) => (
               <Reveal key={member.name} delay={idx * 80}>
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--paper)]">
-                  <img
-                    src={member.image}
-                    alt={`${member.name}, ${member.role}`}
-                    className="h-full w-full object-cover object-top"
-                  />
+                <div className="group">
+                  <div className="card-photo-frame aspect-[3/4] w-full bg-[var(--paper)]">
+                    <img
+                      src={member.image}
+                      alt={`${member.name}, ${member.role}`}
+                      className="card-photo-media object-top"
+                    />
+                  </div>
+                  <h3 className="type-h4 mt-5 text-[var(--ink)]">{member.name}</h3>
+                  <p className="type-caption mt-1">{member.role}</p>
+                  <p className="type-small mt-3 text-[var(--body)]">{member.bio}</p>
                 </div>
-                <h3 className="type-h4 mt-5 text-[var(--ink)]">{member.name}</h3>
-                <p className="type-caption mt-1">{member.role}</p>
-                <p className="type-small mt-3 text-[var(--body)]">{member.bio}</p>
               </Reveal>
             ))}
           </div>
@@ -115,7 +116,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             {ABOUT_DATA.sustainability.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 65}>
-                <div className="border-t border-[var(--line)] pt-6">
+                <div className="benefit-cell">
                   <h3 className="type-h4 text-[var(--ink)]">{pillar.title}</h3>
                   <p className="type-small mt-3 text-[var(--body)]">{pillar.body}</p>
                 </div>
@@ -123,13 +124,12 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-20 aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-            <img
-              src="/images/location-cove.jpg"
-              alt="Quiet southern Sri Lankan cove ten minutes from Seraia"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/location-cove.jpg"
+            alt="Quiet southern Sri Lankan cove five minutes from Seraia"
+            className="mt-20 aspect-[16/9] w-full"
+            strength={34}
+          />
         </div>
       </section>
 

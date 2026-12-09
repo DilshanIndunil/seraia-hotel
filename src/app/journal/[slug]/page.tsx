@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOURNAL_ARTICLES, getJournalBySlug } from "@/data/journal";
 import { PageHeader } from "@/components/PageHeader";
+import { ParallaxPhoto } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export function generateStaticParams() {
@@ -50,13 +51,12 @@ export default async function JournalArticlePage({
 
       <article className="bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)] mb-14 md:mb-18">
-            <img
-              src={article.image}
-              alt={article.title}
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src={article.image}
+            alt={article.title}
+            className="aspect-[16/9] w-full mb-14 md:mb-18"
+            strength={34}
+          />
 
           {/* Narrow Centered Editorial Prose */}
           <div className="mx-auto max-w-[700px] space-y-10">
@@ -80,11 +80,11 @@ export default async function JournalArticlePage({
                 href={`/journal/${nextArticle.slug}`}
                 className="group grid grid-cols-1 sm:grid-cols-12 gap-6 items-center border border-[var(--line)] bg-[var(--white)] p-4 sm:p-5 hover:border-[var(--line-strong)] transition-colors"
               >
-                <div className="sm:col-span-4 aspect-[3/2] overflow-hidden bg-[var(--stone)]">
+                <div className="card-photo-frame sm:col-span-4 aspect-[3/2]">
                   <img
                     src={nextArticle.image}
                     alt={nextArticle.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    className="card-photo-media"
                   />
                 </div>
                 <div className="sm:col-span-8">

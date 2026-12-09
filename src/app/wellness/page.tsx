@@ -3,7 +3,7 @@ import React from "react";
 import { WELLNESS_DATA } from "@/data/house";
 import { PageHeader } from "@/components/PageHeader";
 import { EditorialButton } from "@/components/EditorialButton";
-import { Reveal, SplitHeading } from "@/components/MotionPrimitives";
+import { ParallaxPhoto, Reveal, SplitHeading } from "@/components/MotionPrimitives";
 import { SeaCtaBanner } from "@/components/SeaCtaBanner";
 
 export const metadata: Metadata = {
@@ -22,13 +22,12 @@ export default function WellnessPage() {
 
       <section className="bg-[var(--paper)] pb-20 md:pb-28">
         <div className="container-editorial">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--stone)]">
-            <img
-              src="/images/panel-wellness.jpg"
-              alt="Honed limestone steam bathhouse and thermal plunge at Seraia"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <ParallaxPhoto
+            src="/images/panel-wellness.jpg"
+            alt="Honed limestone steam bathhouse and thermal plunge at Seraia"
+            className="aspect-[16/9] w-full"
+            strength={34}
+          />
           <p className="type-caption mt-4">
             The cistern bathhouse, reserved privately by the hour for staying guests.
           </p>
@@ -61,7 +60,7 @@ export default function WellnessPage() {
               {WELLNESS_DATA.treatments.map((item) => (
                 <div
                   key={item.name}
-                  className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[var(--line)] py-5"
+                  className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[var(--line)] py-5 px-2 -mx-2 transition-colors duration-300 hover:bg-[var(--subtle-tint)]"
                 >
                   <div>
                     <h3 className="type-h4 text-[var(--ink)]">{item.name}</h3>
@@ -83,17 +82,19 @@ export default function WellnessPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
             {WELLNESS_DATA.places.map((place, idx) => (
               <Reveal key={place.name} delay={(idx % 2) * 80}>
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--paper)]">
-                  <img
-                    src={place.image}
-                    alt={place.name}
-                    className="h-full w-full object-cover"
-                  />
+                <div className="group">
+                  <div className="card-photo-frame aspect-[4/3] w-full bg-[var(--paper)]">
+                    <img
+                      src={place.image}
+                      alt={place.name}
+                      className="card-photo-media"
+                    />
+                  </div>
+                  <h3 className="type-h4 mt-5 text-[var(--ink)]">{place.name}</h3>
+                  <p className="type-small mt-2.5 text-[var(--body)]">
+                    {place.description}
+                  </p>
                 </div>
-                <h3 className="type-h4 mt-5 text-[var(--ink)]">{place.name}</h3>
-                <p className="type-small mt-2.5 text-[var(--body)]">
-                  {place.description}
-                </p>
               </Reveal>
             ))}
           </div>
