@@ -26,7 +26,7 @@
 
   /* Functional Surfaces */
   --inverse: #faf8f4;
-  --nav-glass: rgba(250, 248, 244, 0.88);
+  --nav-glass: rgba(250, 248, 244, 0.86);
   --nav-glass-border: rgba(30, 27, 24, 0.08);
   --subtle-tint: rgba(30, 27, 24, 0.045);
   --primary-halo: rgba(128, 120, 110, 0.28);
@@ -65,7 +65,7 @@ html.dark,
   --foam-muted: #a8a197;
 
   --inverse: #131110;
-  --nav-glass: rgba(19, 17, 16, 0.88);
+  --nav-glass: rgba(19, 17, 16, 0.82);
   --nav-glass-border: rgba(243, 240, 234, 0.1);
   --subtle-tint: rgba(243, 240, 234, 0.06);
   --primary-halo: rgba(243, 240, 234, 0.24);
@@ -342,7 +342,7 @@ html.dark,
     color: var(--foam);
   }
 
-  /* BUTTONS — Verbatim Calma 0.45s Slot-Machine Roll-Up + Luminance Veil + 3px Halo */
+  /* BUTTONS — Verbatim Calma 0.45s Slot-Machine Roll-Up + Smooth Border-Radius Morph + 3px Halo */
   .btn-editorial {
     position: relative;
     display: inline-flex;
@@ -360,11 +360,11 @@ html.dark,
     cursor: pointer;
     user-select: none;
     transition:
-      background-color 0.35s var(--ease-editorial),
-      border-color 0.35s var(--ease-editorial),
-      color 0.35s var(--ease-editorial),
-      box-shadow 0.38s var(--ease-editorial),
-      transform 0.35s var(--ease-editorial),
+      border-radius 0.45s var(--ease-editorial),
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease,
+      box-shadow 0.45s var(--ease-editorial),
       translate 0.25s var(--ease-editorial);
   }
 
@@ -374,8 +374,9 @@ html.dark,
     font-size: 14px;
   }
 
+  /* Verbatim Calma navbar solid capsule CTA pill radius (smoothly morphs 2px <-> 16px) */
   .btn-editorial--pill {
-    border-radius: 8px;
+    border-radius: 16px;
   }
 
   .btn-editorial::before {
@@ -384,27 +385,8 @@ html.dark,
     inset: 0;
     background: rgba(255, 255, 255, 0.14);
     opacity: 0;
-    transition: opacity 0.38s var(--ease-editorial);
+    transition: opacity 0.45s var(--ease-editorial);
     pointer-events: none;
-  }
-
-  .btn-editorial::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 20%,
-      rgba(255, 255, 255, 0.16) 50%,
-      transparent 80%
-    );
-    transform: translateX(-140%) skewX(-20deg);
-    transition: transform 0.68s var(--ease-editorial);
-    pointer-events: none;
-  }
-
-  .btn-editorial:hover::after {
-    transform: translateX(140%) skewX(-20deg);
   }
 
   .btn-editorial--primary {
@@ -414,7 +396,6 @@ html.dark,
   }
   .btn-editorial--primary:hover {
     box-shadow: 0 0 0 3px var(--primary-halo);
-    transform: translateY(-1.5px);
   }
   .btn-editorial--primary:hover::before {
     opacity: 1;
@@ -428,7 +409,6 @@ html.dark,
   .btn-editorial--ghost:hover {
     border-color: var(--ink);
     background-color: var(--subtle-tint);
-    transform: translateY(-1px);
   }
 
   .btn-editorial--light {
@@ -438,8 +418,7 @@ html.dark,
   }
   .btn-editorial--light:hover {
     background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.28);
-    transform: translateY(-1.5px);
+    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.24);
   }
   .btn-editorial--light:hover::before {
     opacity: 0.7;
@@ -452,10 +431,134 @@ html.dark,
     backdrop-filter: blur(4px);
   }
   .btn-editorial--glass:hover {
-    background-color: rgba(243, 240, 234, 0.16);
+    background-color: rgba(243, 240, 234, 0.14);
     border-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.18);
-    transform: translateY(-1.5px);
+    box-shadow: 0 0 0 3px rgba(243, 240, 234, 0.2);
+  }
+
+  /* ==========================================================================
+     VERBATIM CALMA 4-STATE NAVBAR & MORPHING GLASS CAPSULE (kdx-navreveal)
+     ========================================================================== */
+  .nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 12px 12px 0 12px;
+    transform: translateY(0%);
+    transition: transform 0.55s var(--ease-editorial);
+    will-change: transform;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-wrap {
+      padding: 20px 48px 0 48px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .nav-wrap {
+      padding: 20px 70px 0 70px;
+    }
+  }
+
+  .nav-wrap[data-nav="hidden"] {
+    transform: translateY(-130%);
+  }
+
+  /* Constant geometry desktop capsule — ZERO padding/width/height jitter! */
+  .nav-bar {
+    padding: 0 8px 0 16px;
+    background-color: var(--nav-glass);
+    backdrop-filter: blur(20px);
+    box-shadow: 0px 14px 40px -18px rgba(18, 19, 19, 0.22);
+    color: var(--ink);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease,
+      color 0.4s ease;
+  }
+
+  @media (min-width: 1440px) {
+    .nav-bar {
+      padding: 0 10px 0 22px;
+    }
+  }
+
+  .nav-wrap[data-nav="hero"] .nav-bar,
+  .nav-wrap[data-nav="top"] .nav-bar {
+    background-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .nav-wrap[data-nav="hero"] .nav-bar {
+    color: var(--foam);
+  }
+
+  .nav-bar a:not(.btn-editorial),
+  .nav-bar button:not(.btn-editorial),
+  .nav-bar svg,
+  .nav-phone-card a:not(.btn-editorial),
+  .nav-phone-card button:not(.btn-editorial),
+  .nav-phone-card svg {
+    transition:
+      color 0.4s ease,
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      stroke 0.4s ease,
+      opacity 0.5s var(--ease-editorial);
+  }
+
+  /* Single morphing mobile floating glass card (64px closed <-> smooth unfolding drawer) */
+  .nav-phone-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--nav-glass);
+    backdrop-filter: blur(20px);
+    color: var(--ink);
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  .nav-wrap[data-nav="hero"] .nav-phone-card:not([data-open="true"]),
+  .nav-wrap[data-nav="top"] .nav-phone-card:not([data-open="true"]) {
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+
+  .nav-wrap[data-nav="hero"] .nav-phone-card:not([data-open="true"]) {
+    color: var(--foam);
+  }
+
+  .nav-phone-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      grid-template-rows 0.45s var(--ease-editorial),
+      opacity 0.32s ease,
+      visibility 0s linear 0.45s;
+  }
+
+  .nav-phone-drawer[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      grid-template-rows 0.45s var(--ease-editorial),
+      opacity 0.32s ease,
+      visibility 0s linear 0s;
+  }
+
+  .nav-phone-drawer-inner {
+    overflow: hidden;
   }
 
   .btn-roll-viewport {
@@ -905,7 +1008,6 @@ html.dark,
 
   .marquee-edge-mask {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 
   /* Hairline Inputs */
@@ -998,7 +1100,11 @@ html.dark,
     transform: none !important;
     transition: none !important;
   }
-  .btn-roll-track {
+  .btn-roll-track,
+  .nav-wrap,
+  .nav-bar,
+  .nav-phone-card,
+  .nav-phone-drawer {
     transition: none !important;
   }
 }
