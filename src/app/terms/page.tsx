@@ -22,11 +22,11 @@ export default function TermsPage() {
             {[
               {
                 h: "Rates & what is included",
-                p: "All nightly rates are quoted in US dollars per room and include cooked-to-order breakfast until 11am, access to the 22-metre pool, cream bicycles, beach kit, fibre wifi and all local government taxes.",
+                p: "All nightly rates are quoted in US dollars per room and include cooked-to-order breakfast until 11am, access to the 20-metre salt-water pool, cream bicycles, reef kit, fibre wifi and all local government taxes.",
               },
               {
                 h: "Cancellation & date changes",
-                p: "Direct reservations may be cancelled free of charge up to 14 days before arrival (30 days for Peak Festive dates between 20 December and 10 January). Every direct booking also includes one complimentary date change up to 7 days prior, subject to availability.",
+                p: "Direct reservations may be cancelled free of charge up to 14 days before arrival (30 days for Peak Festive dates between 20 December and 10 January). Every direct booking also includes one complimentary date change up to 14 days before arrival, subject to availability.",
               },
               {
                 h: "Check-in & check-out",

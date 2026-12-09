@@ -22,7 +22,7 @@ export default function PrivacyPage() {
             {[
               {
                 h: "What we collect",
-                p: "Only the information you choose to share when enquiring about a stay, reserving a table at Lunu, requesting a transfer or subscribing to our quarterly letter: your name, email address, phone number and stay preferences.",
+                p: "Only the information you choose to share when enquiring about a stay, reserving a table at Veranda, requesting a transfer or subscribing to our quarterly letter: your name, email address, phone number and stay preferences.",
               },
               {
                 h: "How we use it",

@@ -36,6 +36,10 @@ export function Navbar() {
       setScrolled(y > (isHome ? 80 : 32));
       setPastHero(y > 420);
 
+      if (Math.abs(y - lastYRef.current) > 8) {
+        setLangOpen(false);
+      }
+
       if (y > 140 && y > lastYRef.current + 6 && !drawerOpen) {
         setHidden(true);
       } else if (y < lastYRef.current - 4 || y <= 140) {
