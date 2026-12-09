@@ -31,10 +31,11 @@ import { DINING_DATA } from "@/data/house";
 import { BrandMark } from "./BrandMark";
 import { EditorialButton, EditorialLink } from "./EditorialButton";
 import {
-  CharReveal,
   CountUpNumber,
   HeroDisplayTitle,
   HeroScrollStage,
+  LineReveal,
+  MountFade,
   ParallaxOffset,
   ParallaxPhoto,
   Reveal,
@@ -82,9 +83,9 @@ export function HomeClient() {
 
   return (
     <div className="bg-[var(--paper)] text-[var(--body)]">
-      {/* 1. FULL-VIEWPORT EDITORIAL HERO WITH BLUR-TO-SHARP H1, CHAR WATERFALL & PARALLAX */}
+      {/* 1. FULL-VIEWPORT EDITORIAL HERO — VERBATIM CALMA MILLISECOND SCHEDULE */}
       <HeroScrollStage className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-end bg-[var(--night)]">
-        {/* Single-Download Responsive Hero Picture + Scroll Parallax */}
+        {/* Single-Download Responsive Hero Picture (2200ms scale 1.06 -> 1 + Scroll Parallax) */}
         <picture className="hero-picture-shell">
           <source media="(max-width: 767px)" srcSet="/images/hero-home-mobile.jpg" />
           <img
@@ -113,50 +114,28 @@ export function HomeClient() {
         />
 
         <div className="container-editorial hero-scroll-copy relative z-10 pt-[230px] pb-16 md:pt-28 md:pb-20 lg:pb-24">
-          {/* Desktop Flanking Metadata Row — Character-by-Character Editorial Reveal */}
-          <div
-            className="hidden md:flex items-center justify-between text-[15px] leading-[1.45] text-[var(--foam)]/92 mb-12 lg:mb-14"
-            style={{ fontFamily: "var(--font-serif)" }}
-          >
-            <div>
-              <CharReveal
-                key={`since-${locale}`}
-                text={dict.hero.since}
-                immediate
-                baseDelay={120}
-                charStepMs={16}
-                className="text-[var(--foam)]"
-              />
-              <CharReveal
-                key={`loc-${locale}`}
-                text={dict.hero.location}
-                immediate
-                baseDelay={220}
-                charStepMs={10}
-                className="text-[13px] font-sans text-[var(--foam)]/78"
-              />
+          {/* Desktop Flanking Metadata Row — Verbatim Calma Io->Fo (1000ms -> 2100ms, y: 10px -> 0) */}
+          <MountFade variant="captions">
+            <div
+              className="hidden md:flex items-center justify-between text-[15px] leading-[1.45] text-[var(--foam)]/92 mb-12 lg:mb-14"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              <div>
+                <p className="text-[var(--foam)]">{dict.hero.since}</p>
+                <p className="text-[13px] font-sans text-[var(--foam)]/78">
+                  {dict.hero.location}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[var(--foam)]">{dict.hero.reviews}</p>
+                <p className="text-[13px] font-sans text-[var(--foam)]/78">
+                  {dict.hero.platforms}
+                </p>
+              </div>
             </div>
-            <div className="text-right">
-              <CharReveal
-                key={`rev-${locale}`}
-                text={dict.hero.reviews}
-                immediate
-                baseDelay={160}
-                charStepMs={12}
-                className="text-[var(--foam)]"
-              />
-              <CharReveal
-                key={`plat-${locale}`}
-                text={dict.hero.platforms}
-                immediate
-                baseDelay={280}
-                charStepMs={9}
-                className="text-[13px] font-sans text-[var(--foam)]/78"
-              />
-            </div>
-          </div>
+          </MountFade>
 
-          {/* Centered Display H1 — Word-by-Word Blur-to-Sharp Entrance */}
+          {/* Centered Display H1 — Verbatim Calma Vo (word-by-word 50ms..950ms, 900ms, y: 30px, blur: 8px) */}
           <div className="mx-auto max-w-[920px] text-center">
             <HeroDisplayTitle
               key={`hero-h1-${locale}`}
@@ -167,37 +146,41 @@ export function HomeClient() {
               className="type-display text-[var(--foam)]"
             />
 
-            <CharReveal
+            {/* Hero Subtitle — Verbatim Calma Ho (Line 1: 80ms->780ms, Line 2: 830ms->1530ms, 700ms, y: 14px) */}
+            <LineReveal
               key={`hero-sub-${locale}`}
               text={dict.hero.subcopy}
               immediate
-              baseDelay={260}
-              charStepMs={7}
-              className="type-lead mx-auto mt-6 max-w-[610px] text-[var(--foam)]/92"
+              startDelay={80}
+              lineStepMs={750}
+              durationMs={700}
+              className="type-lead mx-auto mt-6 max-w-[700px] text-[var(--foam)]/92"
             />
 
-            {/* Dual CTA Pair */}
-            <div className="mt-8 md:mt-10 grid grid-cols-2 sm:inline-flex items-center justify-center gap-3 w-full sm:w-auto">
-              <EditorialButton
-                href="/book"
-                variant="light"
-                className="w-full sm:w-auto px-2.5 sm:px-[22px] text-[14px] sm:text-[15px]"
-              >
-                {dict.nav.checkAvailability}
-              </EditorialButton>
-              <EditorialButton
-                href="/rooms"
-                variant="glass"
-                className="w-full sm:w-auto px-2.5 sm:px-[22px] text-[14px] sm:text-[15px]"
-              >
-                {dict.hero.seeRooms}
-              </EditorialButton>
-            </div>
+            {/* Dual CTA Pair — Verbatim Calma Bo->zo (0ms -> 900ms soft fade) */}
+            <MountFade variant="cta">
+              <div className="mt-8 md:mt-10 grid grid-cols-2 sm:inline-flex items-center justify-center gap-3 w-full sm:w-auto">
+                <EditorialButton
+                  href="/book"
+                  variant="light"
+                  className="w-full sm:w-auto px-2.5 sm:px-[22px] text-[14px] sm:text-[15px]"
+                >
+                  {dict.nav.checkAvailability}
+                </EditorialButton>
+                <EditorialButton
+                  href="/rooms"
+                  variant="glass"
+                  className="w-full sm:w-auto px-2.5 sm:px-[22px] text-[14px] sm:text-[15px]"
+                >
+                  {dict.hero.seeRooms}
+                </EditorialButton>
+              </div>
+            </MountFade>
           </div>
         </div>
       </HeroScrollStage>
 
-      {/* 2. INFINITE OFFERS TICKER STRIP (Masked edges + Hover Pause + Opacity Response) */}
+      {/* 2. INFINITE OFFERS TICKER STRIP */}
       <section
         aria-label="Seasonal offers"
         className="border-b border-[var(--line)] bg-[var(--paper)] py-5"
@@ -252,36 +235,36 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2 text-balance"
               />
-              <CharReveal
+              {/* Verbatim Calma Y preset: line-by-line 70ms start, 50ms stagger, 550ms */}
+              <LineReveal
                 text="A coastal manor from 1824 near Galle Fort, twenty-two rooms, a pool among the frangipani trees and the reef coves five minutes away."
-                baseDelay={140}
-                charStepMs={7}
+                startDelay={70}
+                lineStepMs={50}
+                durationMs={550}
                 className="type-lead mt-6 max-w-[540px] text-[var(--body)]"
               />
-              <Reveal delay={200}>
-                <p className="type-small mt-6 text-[var(--muted)]">
-                  {BRAND.hosts}, who have kept the house since 2017
-                </p>
-                <div className="mt-8">
-                  <EditorialLink href="/about">About the house</EditorialLink>
-                </div>
-              </Reveal>
+              <p className="type-small mt-6 text-[var(--muted)]">
+                {BRAND.hosts}, who have kept the house since 2017
+              </p>
+              <div className="mt-8">
+                <EditorialLink href="/about">About the house</EditorialLink>
+              </div>
             </div>
 
             {/* Overlapping Restored + Differential-Parallax 2017 Archival Inset Collage */}
             <div className="lg:col-span-6">
-              <Reveal delay={140}>
-                <div className="relative pl-6 pb-8 sm:pl-14 sm:pb-10">
-                  <ParallaxPhoto
-                    src="/images/manor-today.jpg"
-                    alt="Restored 1824 coral-lime manor house at Seraia today"
-                    className="aspect-[4/5] w-full"
-                    strength={24}
-                  />
-                  <ParallaxOffset
-                    distance={30}
-                    className="absolute left-0 bottom-0 w-[44%] max-w-[240px]"
-                  >
+              <div className="relative pl-6 pb-8 sm:pl-14 sm:pb-10">
+                <ParallaxPhoto
+                  src="/images/manor-today.jpg"
+                  alt="Restored 1824 coral-lime manor house at Seraia today"
+                  className="aspect-[4/5] w-full"
+                  strength={24}
+                />
+                <ParallaxOffset
+                  distance={28}
+                  className="absolute left-0 bottom-0 w-[44%] max-w-[240px]"
+                >
+                  <Reveal delay={300}>
                     <div className="bg-white p-2 sm:p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.16)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-rotate-1 hover:scale-[1.03]">
                       <div className="aspect-[4/3] w-full overflow-hidden">
                         <img
@@ -291,21 +274,21 @@ export function HomeClient() {
                         />
                       </div>
                     </div>
-                  </ParallaxOffset>
-                </div>
-                <p className="type-caption mt-4 max-w-[500px]">
-                  The house today, and in 2017, the spring Anushka and Devinda bought it,
-                  before three years of hand-slaked coral-lime restoration.
-                </p>
-              </Reveal>
+                  </Reveal>
+                </ParallaxOffset>
+              </div>
+              <p className="type-caption mt-4 max-w-[500px]">
+                The house today, and in 2017, the spring Anushka and Devinda bought it,
+                before three years of hand-slaked coral-lime restoration.
+              </p>
             </div>
           </div>
 
-          {/* 4-Column Count-Up Stats Strip */}
+          {/* 4-Column Count-Up Stats Strip (Verbatim Calma dr: 1600ms cubic ease-out, threshold 0.35) */}
           <div className="mt-16 md:mt-24 border-y border-[var(--line)] py-10 md:py-12">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
-              {HOME_STATS.map((stat, idx) => (
-                <Reveal key={stat.label} delay={idx * 65}>
+              {HOME_STATS.map((stat) => (
+                <div key={stat.label}>
                   <p
                     className="text-[38px] sm:text-[46px] leading-none tracking-[-0.02em] text-[var(--ink)]"
                     style={{ fontFamily: "var(--font-serif)" }}
@@ -317,14 +300,14 @@ export function HomeClient() {
                     />
                   </p>
                   <p className="type-small mt-2.5 text-[var(--muted)]">{stat.label}</p>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. FEATURED ROOMS ASYMMETRIC GRID (Eight ways to sleep here) */}
+      {/* 4. FEATURED ROOMS ASYMMETRIC GRID */}
       <section className="pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 md:mb-14">
@@ -342,7 +325,7 @@ export function HomeClient() {
             </div>
             <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
               {gridRooms.map((room, idx) => (
-                <Reveal key={room.slug} delay={idx * 70}>
+                <Reveal key={room.slug} delay={idx * 65}>
                   <RoomCard room={room} />
                 </Reveal>
               ))}
@@ -351,46 +334,38 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. FOUR FULL-VIEWPORT STICKY STACKING EDITORIAL PANELS (Bg Scale + Depth Compression + Hairline Grow) */}
+      {/* 5. FOUR FULL-VIEWPORT STORY SCROLL PANELS (Verbatim Calma Sr Curtain-Wipe Lock) */}
       <section aria-label="House pillars" className="relative">
-        {FOUR_PILLARS.map((panel, idx) => (
+        {FOUR_PILLARS.map((panel) => (
           <StickyPillarPanel
             key={panel.id}
             image={panel.image}
             alt={`${panel.title} at Seraia`}
-            zIndex={10 + idx}
           >
             <div className="mx-auto max-w-[660px] flex flex-col items-center">
               <span className="type-pillar-prefix">{panel.prefix}</span>
-              <SplitHeading
-                text={panel.title}
-                as="h2"
-                className="type-pillar-display"
-                wordStepMs={90}
-              />
+              <h2 className="type-pillar-display">{panel.title}</h2>
               <div
-                className="panel-hairline my-7 h-14 sm:h-16 w-[1px] bg-[var(--ink)]/70"
+                className="my-7 h-14 sm:h-16 w-[1px] bg-[var(--ink)]/70"
                 aria-hidden="true"
               />
-              <Reveal delay={120}>
-                <p className="type-lead max-w-[520px] text-[var(--ink)]">
-                  {panel.description}
-                </p>
-                <div className="mt-7">
-                  <EditorialLink
-                    href={panel.href}
-                    className="!border-[var(--ink)]/60 hover:!border-[var(--ink)]"
-                  >
-                    {panel.linkLabel}
-                  </EditorialLink>
-                </div>
-              </Reveal>
+              <p className="type-lead max-w-[520px] text-[var(--ink)]">
+                {panel.description}
+              </p>
+              <div className="mt-7">
+                <EditorialLink
+                  href={panel.href}
+                  className="!border-[var(--ink)]/60 hover:!border-[var(--ink)]"
+                >
+                  {panel.linkLabel}
+                </EditorialLink>
+              </div>
             </div>
           </StickyPillarPanel>
         ))}
       </section>
 
-      {/* 6. DIRECT BOOKING BENEFITS GRID (Animated Hairline Sweep on Hover) */}
+      {/* 6. DIRECT BOOKING BENEFITS GRID (Animated Top Hairline Sweep on Hover) */}
       <section className="relative z-20 bg-[var(--stone)] py-24 md:py-36">
         <div className="container-editorial">
           <SplitHeading
@@ -399,23 +374,23 @@ export function HomeClient() {
             className="type-h2 max-w-[560px]"
           />
 
-          <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-            {DIRECT_PERKS.map((perk, idx) => (
-              <Reveal key={perk.title} delay={idx * 45}>
-                <div className="benefit-cell">
+          <Reveal>
+            <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+              {DIRECT_PERKS.map((perk) => (
+                <div key={perk.title} className="benefit-cell">
                   <PerkIcon kind={perk.icon} />
                   <h3 className="type-h4 mt-5 text-[var(--ink)]">{perk.title}</h3>
                   <p className="type-small mt-2.5 text-[var(--body)]">
                     {perk.description}
                   </p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 7. COURTYARD PARALLAX PHOTO & SCROLL-SCRUBBED BLUR-TO-SHARP STATEMENT */}
+      {/* 7. COURTYARD PARALLAX PHOTO & VERBATIM CHAR-BY-CHAR SCROLL-SCRUBBED STATEMENT */}
       <section className="relative z-20 bg-[var(--paper)] py-24 md:py-36">
         <div className="container-editorial">
           <Reveal>
@@ -423,7 +398,7 @@ export function HomeClient() {
               src="/images/courtyard-table.jpg"
               alt="The courtyard at Seraia with the long teak breakfast table under the vine"
               className="aspect-[16/9] w-full"
-              strength={38}
+              strength={36}
             />
           </Reveal>
 
@@ -433,24 +408,26 @@ export function HomeClient() {
               className="type-quote text-[var(--ink)]"
             />
 
-            <div className="mt-8 pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="type-caption">
-                The courtyard, where breakfast is laid under the pergola from seven-thirty.
-              </p>
-              <EditorialLink href="/gallery">See the gallery</EditorialLink>
-            </div>
+            <Reveal>
+              <div className="mt-8 pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="type-caption">
+                  The courtyard, where breakfast is laid under the pergola from seven-thirty.
+                </p>
+                <EditorialLink href="/gallery">See the gallery</EditorialLink>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 8. RESTAURANT SPOTLIGHT (50% Edge-to-Edge Left Parallax Photo / 50% Padded Right) */}
+      {/* 8. RESTAURANT SPOTLIGHT (50% Full-Bleed Left Parallax Photo / 50% Padded Right) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
           <ParallaxPhoto
             src={verandaVenue.image}
             alt="Veranda restaurant inside the old vaulted spice storehouse at Seraia"
             className="aspect-[4/4] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[680px]"
-            strength={36}
+            strength={34}
           />
 
           <div className="flex items-center px-5 py-14 sm:px-10 lg:px-16 xl:px-24">
@@ -460,9 +437,15 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2"
               />
-              <Reveal delay={120}>
-                <p className="type-body mt-6 text-[var(--body)]">{verandaVenue.story}</p>
+              <LineReveal
+                text={verandaVenue.story}
+                startDelay={70}
+                lineStepMs={50}
+                durationMs={550}
+                className="type-body mt-6 text-[var(--body)]"
+              />
 
+              <Reveal>
                 <dl className="mt-10 border-t border-[var(--line)]">
                   {verandaVenue.hours.map((row) => (
                     <div
@@ -486,7 +469,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 9. INTERACTIVE EXPERIENCES LIST (Mouse-Y Spring Floating Preview + 0.38 Sibling Dimming) */}
+      {/* 9. INTERACTIVE EXPERIENCES LIST (Verbatim Calma mr: 70ms stagger, 0.38 dim, 0.16 lerp float) */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -508,7 +491,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 10. PRIVATE GATHERINGS 60/40 SPLIT WITH PARALLAX */}
+      {/* 10. PRIVATE GATHERINGS 60/40 SPLIT */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -518,7 +501,7 @@ export function HomeClient() {
                   src="/images/gatherings-courtyard.jpg"
                   alt="Arched limewashed courtyard set for a candlelit long-table dinner"
                   className="aspect-[4/3] w-full"
-                  strength={32}
+                  strength={30}
                 />
               </Reveal>
             </div>
@@ -528,18 +511,18 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2"
               />
-              <Reveal delay={120}>
-                <p className="type-body mt-6 text-[var(--body)]">
-                  Weddings in the walled garden, long-table dinners in the old spice store
-                  and buy-outs of all twenty-two rooms. We host a handful a year and never
-                  two in one month.
-                </p>
-                <div className="mt-8">
-                  <EditorialButton href="/gatherings" variant="ghost">
-                    Plan a gathering
-                  </EditorialButton>
-                </div>
-              </Reveal>
+              <LineReveal
+                text="Weddings in the walled garden, long-table dinners in the old spice store and buy-outs of all twenty-two rooms. We host a handful a year and never two in one month."
+                startDelay={70}
+                lineStepMs={50}
+                durationMs={550}
+                className="type-body mt-6 text-[var(--body)]"
+              />
+              <div className="mt-8">
+                <EditorialButton href="/gatherings" variant="ghost">
+                  Plan a gathering
+                </EditorialButton>
+              </div>
             </div>
           </div>
         </div>
@@ -579,7 +562,7 @@ export function HomeClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-9 lg:gap-11">
             {FEATURED_REVIEWS.map((review, idx) => (
-              <Reveal key={review.author} delay={idx * 85}>
+              <Reveal key={review.author} delay={idx * 75}>
                 <article className="benefit-cell flex flex-col h-full">
                   <div className="flex items-center gap-0.5 text-[var(--ink)]" aria-hidden="true">
                     {[0, 1, 2, 3, 4].map((i) => (
@@ -633,7 +616,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 12. SEASONAL OFFERS 2-UP HORIZONTAL CARDS (Synchronized Photo Scale + Overlay) */}
+      {/* 12. SEASONAL OFFERS 2-UP HORIZONTAL CARDS */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -649,7 +632,7 @@ export function HomeClient() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {homeOffers.map((offer, idx) => (
-              <Reveal key={offer.slug} delay={idx * 90}>
+              <Reveal key={offer.slug} delay={idx * 85}>
                 <Link
                   href={`/offers/${offer.slug}`}
                   className="group grid grid-cols-1 sm:grid-cols-12 border border-[var(--line)] bg-[var(--white)] transition-all duration-350 hover:border-[var(--ink)] h-full"
@@ -701,12 +684,15 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2"
               />
-              <Reveal delay={110}>
-                <p className="type-body mt-5 text-[var(--body)]">
-                  Set back behind coral-lime garden walls in Thalpe, twelve minutes east
-                  of Galle Dutch Fort and five minutes on foot to the natural reef pools.
-                </p>
+              <LineReveal
+                text="Set back behind coral-lime garden walls in Thalpe, twelve minutes east of Galle Dutch Fort and five minutes on foot to the natural reef pools."
+                startDelay={70}
+                lineStepMs={50}
+                durationMs={550}
+                className="type-body mt-5 text-[var(--body)]"
+              />
 
+              <Reveal>
                 <dl className="mt-8 border-t border-[var(--line)]">
                   {TRAVEL_DISTANCES.map((row) => (
                     <div
@@ -730,7 +716,7 @@ export function HomeClient() {
             </div>
 
             <div className="lg:col-span-7">
-              <Reveal delay={150}>
+              <Reveal>
                 <div className="w-full h-[310px] sm:h-[440px] lg:h-[520px] border border-[var(--line)] bg-[var(--stone)] overflow-hidden">
                   <iframe
                     title="Map showing Seraia Boutique Hotel in Thalpe, Galle, Sri Lanka"
@@ -746,7 +732,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 14. JOURNAL STORIES 3-COLUMN GRID (Synchronized Scale + Editorial Overlay) */}
+      {/* 14. JOURNAL STORIES 3-COLUMN GRID */}
       <section className="relative z-20 bg-[var(--paper)] pb-24 md:pb-36">
         <div className="container-editorial">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
@@ -758,7 +744,7 @@ export function HomeClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-9">
             {homeJournal.map((article, idx) => (
-              <Reveal key={article.slug} delay={idx * 80}>
+              <Reveal key={article.slug} delay={idx * 75}>
                 <Link href={`/journal/${article.slug}`} className="group block">
                   <div className="card-photo-frame aspect-[3/2] w-full">
                     <img
@@ -791,26 +777,30 @@ export function HomeClient() {
                 as="h2"
                 className="type-h2"
               />
-              <Reveal delay={100}>
-                <p className="type-body mt-5 max-w-[380px] text-[var(--body)]">
-                  Anything else, write to us. A person answers, usually within the hour.
-                </p>
-                <div className="mt-8">
-                  <EditorialButton href="/contact" variant="ghost">
-                    Ask a question
-                  </EditorialButton>
-                </div>
-              </Reveal>
+              <LineReveal
+                text="Anything else, write to us. A person answers, usually within the hour."
+                startDelay={70}
+                lineStepMs={50}
+                durationMs={550}
+                className="type-body mt-5 max-w-[380px] text-[var(--body)]"
+              />
+              <div className="mt-8">
+                <EditorialButton href="/contact" variant="ghost">
+                  Ask a question
+                </EditorialButton>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
-              <FaqAccordion items={HOME_FAQS} />
+              <Reveal>
+                <FaqAccordion items={HOME_FAQS} />
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 16. CLOSING FULL-BLEED SEA CTA WITH PARALLAX */}
+      {/* 16. CLOSING FULL-BLEED SEA CTA WITH PARALLAX + CURSOR PHOTO TRAIL */}
       <div className="relative z-20">
         <SeaCtaBanner
           heading={dict.home.ctaHeading}
@@ -820,7 +810,7 @@ export function HomeClient() {
         />
       </div>
 
-      {/* 17. INSTAGRAM HORIZONTAL MARQUEE (Zoom + Luminance Hover + Smooth Pause) */}
+      {/* 17. INSTAGRAM HORIZONTAL MARQUEE */}
       <section className="relative z-20 bg-[var(--paper)] py-20 md:py-28">
         <div className="container-editorial mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

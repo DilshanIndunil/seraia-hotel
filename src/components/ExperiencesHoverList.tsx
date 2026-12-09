@@ -39,8 +39,8 @@ export function ExperiencesHoverList({ items }: { items: ExperienceItem[] }) {
 
     const tick = () => {
       const dy = targetYRef.current - currentYRef.current;
-      currentYRef.current += dy * 0.14;
-      const targetTilt = Math.max(-2.6, Math.min(2.6, dy * 0.045));
+      currentYRef.current += dy * 0.16;
+      const targetTilt = Math.max(-2.6, Math.min(2.6, dy * 0.04));
       currentTiltRef.current += (targetTilt - currentTiltRef.current) * 0.16;
 
       if (floatRef.current) {

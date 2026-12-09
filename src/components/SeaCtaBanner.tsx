@@ -1,6 +1,13 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import { EditorialButton } from "./EditorialButton";
-import { ParallaxPhoto, Reveal, SplitHeading } from "./MotionPrimitives";
+import {
+  LineReveal,
+  ParallaxPhoto,
+  SeaCtaImageTrail,
+  SplitHeading,
+} from "./MotionPrimitives";
 
 interface SeaCtaBannerProps {
   heading?: string;
@@ -19,8 +26,13 @@ export function SeaCtaBanner({
   secondaryLabel = "See the rooms",
   secondaryHref = "/rooms",
 }: SeaCtaBannerProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
   return (
-    <section className="relative w-full min-h-[540px] md:min-h-[620px] flex items-center justify-center overflow-hidden bg-[var(--night)]">
+    <section
+      ref={sectionRef}
+      className="relative w-full min-h-[540px] md:min-h-[640px] flex items-center justify-center overflow-hidden bg-[var(--night)]"
+    >
       <ParallaxPhoto
         src="/images/sea-cta.jpg"
         alt="Calm horizon of the southern Indian Ocean at dusk"
@@ -35,30 +47,37 @@ export function SeaCtaBanner({
         }}
         aria-hidden="true"
       />
+      {/* Verbatim Calma Section 16 Cursor Photo Trail (yr) */}
+      <SeaCtaImageTrail containerRef={sectionRef} />
+
       <div className="container-editorial relative z-10 py-24 md:py-32 text-center">
         <div className="mx-auto max-w-[680px]">
           <SplitHeading text={heading} as="h2" className="type-h2 text-[var(--foam)]" />
-          <Reveal delay={140}>
-            <p className="type-lead mt-5 text-[var(--foam)]/90">{body}</p>
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <LineReveal
+            text={body}
+            startDelay={70}
+            lineStepMs={50}
+            durationMs={550}
+            className="type-lead mt-5 text-[var(--foam)]/90"
+          />
+          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <EditorialButton
+              href={primaryHref}
+              variant="light"
+              className="w-full sm:w-auto"
+            >
+              {primaryLabel}
+            </EditorialButton>
+            {secondaryLabel && secondaryHref && (
               <EditorialButton
-                href={primaryHref}
-                variant="light"
+                href={secondaryHref}
+                variant="glass"
                 className="w-full sm:w-auto"
               >
-                {primaryLabel}
+                {secondaryLabel}
               </EditorialButton>
-              {secondaryLabel && secondaryHref && (
-                <EditorialButton
-                  href={secondaryHref}
-                  variant="glass"
-                  className="w-full sm:w-auto"
-                >
-                  {secondaryLabel}
-                </EditorialButton>
-              )}
-            </div>
-          </Reveal>
+            )}
+          </div>
         </div>
       </div>
     </section>

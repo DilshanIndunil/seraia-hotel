@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CharReveal, SplitHeading } from "./MotionPrimitives";
+import { LineReveal, SplitHeading } from "./MotionPrimitives";
 
 interface PageHeaderProps {
   title: string;
@@ -38,21 +38,30 @@ export function PageHeader({
             </Link>
           )}
           {eyebrow && (
-            <CharReveal
+            <LineReveal
               text={eyebrow}
               immediate
-              baseDelay={40}
-              charStepMs={12}
+              startDelay={30}
+              lineStepMs={50}
+              durationMs={500}
               className="type-eyebrow mb-3"
             />
           )}
-          <SplitHeading text={title} as="h1" className="type-h1" immediate wordStepMs={65} />
+          <SplitHeading
+            text={title}
+            as="h1"
+            className="type-h1"
+            immediate
+            baseDelay={45}
+            wordStepMs={65}
+          />
           {lead && (
-            <CharReveal
+            <LineReveal
               text={lead}
               immediate
-              baseDelay={180}
-              charStepMs={6}
+              startDelay={140}
+              lineStepMs={160}
+              durationMs={620}
               className="type-lead mt-5 max-w-[660px] text-[var(--body)]"
             />
           )}
